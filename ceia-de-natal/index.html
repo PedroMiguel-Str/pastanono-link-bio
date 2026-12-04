@@ -28,10 +28,12 @@
       -webkit-text-size-adjust: 100%;
     }
     a { color: inherit; }
-    a:focus-visible, [tabindex]:focus-visible {
+    a:focus-visible, main:focus-visible,
+    .course:focus-visible > h2, .menu-section:focus-visible h3 {
       outline: 2px solid currentColor;
       outline-offset: 4px;
     }
+    .course:focus-visible, .menu-section:focus-visible { outline: none; }
     .wrap { width: min(100% - 2rem, var(--measure)); margin-inline: auto; }
     .skip-link {
       z-index: 3;
@@ -234,7 +236,8 @@
       font: italic 400 clamp(1.9rem, 4vw, 2.7rem)/1.08 var(--serif);
       letter-spacing: -.035em;
     }
-    .menu-section + .menu-section { margin-top: 1.5rem; }
+    .menu-section + .menu-section,
+    .menu-column + .menu-column { margin-top: 1.5rem; }
     .menu-section h3 {
       color: var(--garden);
       font: 400 1.5rem/1.12 var(--serif);
@@ -362,16 +365,19 @@
       }
       .course-shortcuts a { gap: .75rem; }
     }
-    @media (min-width: 48rem) {
-      .course-grid {
+    @media (min-width: 54rem) {
+      .course-grid, #sobremesas .dishes {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: start;
-        gap: 1.5rem 2rem;
+        column-gap: 2.75rem;
       }
-      .menu-section + .menu-section { margin-top: 0; }
-      .course:last-child .menu-section { grid-column: 1 / -1; max-width: 42rem; }
-      .course:last-child .dish.has-variants { grid-template-columns: minmax(0, 1fr) 15rem; }
+      .menu-column + .menu-column { margin-top: 0; }
+      .menu-section + .menu-section { margin-top: 1.35rem; }
+      .course-shortcuts { margin-bottom: 1.35rem; }
+      .dish { padding-block: .58rem; }
+      #sobremesas .dishes { align-items: stretch; }
+      #sobremesas .dish { align-content: start; }
     }
   </style>
 </head>
@@ -409,133 +415,137 @@
     <section class="course" id="para-comecar" aria-labelledby="titulo-comecar" tabindex="-1">
       <h2 id="titulo-comecar">Para começar</h2>
       <div class="course-grid">
-        <section class="menu-section" id="entradas" aria-labelledby="secao-entradas" tabindex="-1">
-          <div class="section-title">
-            <h3 id="secao-entradas">Entradas</h3>
-            <span class="section-unit">Valor por kg</span>
-          </div>
-          <ul class="dishes" role="list">
-            <li class="dish">
-              <div>
-                <p class="dish-name">Bruschetta caprese</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 99,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Bruschetta de cogumelos</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 119,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Bruschetta de presunto Parma e gorgonzola</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 149,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Carpaccio de filé mignon</p>
-                <p class="dish-description">Acompanha torradinhas e molho de mostarda.</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 329,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Torta fria tradicional</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 69,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </section>
-        <section class="menu-section board" id="tabua" aria-labelledby="secao-tabua" tabindex="-1">
-          <div class="section-title">
-            <h3 id="secao-tabua">Tábua de frios especial</h3>
-          </div>
-          <ul class="dishes" role="list">
-            <li class="dish has-variants">
-              <div>
-                <p class="dish-description">Copa, salame italiano, presunto Parma, queijos parmesão, colonial e brie, uvas verdes, amendoim japonês, ovos de codorna e pepinos em conserva. Acompanha torradinhas, chips de batata, geleia de morango, caponata e molho de bacon com mel.</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-label">M · Serve 2 pessoas</span>
-                  <span class="option-price">R$ 189,90</span>
-                </li>
-                <li class="option">
-                  <span class="option-label">G · Serve 4 pessoas</span>
-                  <span class="option-price">R$ 319,00</span>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </section>
-        <section class="menu-section" id="saladas" aria-labelledby="secao-saladas" tabindex="-1">
-          <div class="section-title">
-            <h3 id="secao-saladas">Saladas</h3>
-            <span class="section-unit">Porção para 2 pessoas</span>
-          </div>
-          <ul class="dishes" role="list">
-            <li class="dish">
-              <div>
-                <p class="dish-name">Mix de folhas, muçarela de búfala, tomate-cereja e pesto à parte</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 79,90</span>
-                  <span class="option-label">Porção para 2 pessoas</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Mix de folhas, queijo brie e pera</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 89,90</span>
-                  <span class="option-label">Porção para 2 pessoas</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Mix de folhas, queijo parmesão, manga e tomate-cereja</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 69,90</span>
-                  <span class="option-label">Porção para 2 pessoas</span>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </section>
+        <div class="menu-column">
+          <section class="menu-section" id="entradas" aria-labelledby="secao-entradas" tabindex="-1">
+            <div class="section-title">
+              <h3 id="secao-entradas">Entradas</h3>
+              <span class="section-unit">Valor por kg</span>
+            </div>
+            <ul class="dishes" role="list">
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Bruschetta caprese</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 99,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Bruschetta de cogumelos</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 119,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Bruschetta de presunto Parma e gorgonzola</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 149,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Carpaccio de filé mignon</p>
+                  <p class="dish-description">Acompanha torradinhas e molho de mostarda.</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 329,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Torta fria tradicional</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 69,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </section>
+        </div>
+        <div class="menu-column">
+          <section class="menu-section board" id="tabua" aria-labelledby="secao-tabua" tabindex="-1">
+            <div class="section-title">
+              <h3 id="secao-tabua">Tábua de frios especial</h3>
+            </div>
+            <ul class="dishes" role="list">
+              <li class="dish has-variants">
+                <div>
+                  <p class="dish-description">Copa, salame italiano, presunto Parma, queijos parmesão, colonial e brie, uvas verdes, amendoim japonês, ovos de codorna e pepinos em conserva. Acompanha torradinhas, chips de batata, geleia de morango, caponata e molho de bacon com mel.</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-label">M · Serve 2 pessoas</span>
+                    <span class="option-price">R$ 189,90</span>
+                  </li>
+                  <li class="option">
+                    <span class="option-label">G · Serve 4 pessoas</span>
+                    <span class="option-price">R$ 319,00</span>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </section>
+          <section class="menu-section" id="saladas" aria-labelledby="secao-saladas" tabindex="-1">
+            <div class="section-title">
+              <h3 id="secao-saladas">Saladas</h3>
+              <span class="section-unit">Porção para 2 pessoas</span>
+            </div>
+            <ul class="dishes" role="list">
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Mix de folhas, muçarela de búfala, tomate-cereja e pesto à parte</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 79,90</span>
+                    <span class="option-label">Porção para 2 pessoas</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Mix de folhas, queijo brie e pera</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 89,90</span>
+                    <span class="option-label">Porção para 2 pessoas</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Mix de folhas, queijo parmesão, manga e tomate-cereja</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 69,90</span>
+                    <span class="option-label">Porção para 2 pessoas</span>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </section>
+        </div>
       </div>
     </section>
     <section class="course" id="para-servir" aria-labelledby="titulo-servir" tabindex="-1">
@@ -547,350 +557,352 @@
         <a href="#acompanhamentos">Acompanhamentos</a>
       </nav>
       <div class="course-grid">
-        <section class="menu-section" id="carnes" aria-labelledby="secao-carnes" tabindex="-1">
-          <div class="section-title">
-            <h3 id="secao-carnes">Carnes e pescados</h3>
-            <span class="section-unit">Valor por kg</span>
-          </div>
-          <ul class="dishes" role="list">
-            <li class="dish">
-              <div>
-                <p class="dish-name">Salmão grelhado</p>
-                <p class="dish-description">Escolha o molho: mostarda e mel ou maracujá.</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 189,00</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Medalhão de filé mignon ao molho Malbec</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 279,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Escalope de filé mignon ao molho de queijo com tomates-cereja</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 249,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Costela suína ao molho barbecue</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 119,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Paleta de cordeiro assada</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 199,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Ave natalina assada</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 94,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Chester assado</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 109,00</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </section>
-        <section class="menu-section" id="vegetarianos" aria-labelledby="secao-vegetarianos" tabindex="-1">
-          <div class="section-title">
-            <h3 id="secao-vegetarianos">Vegetarianos</h3>
-            <span class="section-unit">Valor por kg</span>
-          </div>
-          <ul class="dishes" role="list">
-            <li class="dish">
-              <div>
-                <p class="dish-name">Risoto de cogumelos</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 109,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Tortéi de moranga ao molho de queijo e nozes</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 119,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </section>
-        <section class="menu-section" id="massas" aria-labelledby="secao-massas" tabindex="-1">
-          <div class="section-title">
-            <h3 id="secao-massas">Massas</h3>
-            <span class="section-unit">Valor por kg</span>
-          </div>
-          <ul class="dishes" role="list">
-            <li class="dish">
-              <div>
-                <p class="dish-name">Espaguete na manteiga</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 54,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Espaguete ao molho pomodoro</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 64,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Talharim ao molho de queijo</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 79,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </section>
-        <section class="menu-section" id="acompanhamentos" aria-labelledby="secao-acompanhamentos" tabindex="-1">
-          <div class="section-title">
-            <h3 id="secao-acompanhamentos">Acompanhamentos</h3>
-            <span class="section-unit">Valor por kg</span>
-          </div>
-          <ul class="dishes" role="list">
-            <li class="dish">
-              <div>
-                <p class="dish-name">Arroz à grega</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 54,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Arroz branco</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 34,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Legumes salteados</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 64,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Mousseline de batata</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 64,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Batatinhas baby assadas com ervas</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 64,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Aipim</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 44,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Farofa de damasco e amêndoas</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 89,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Farofa de bacon com cebola caramelizada</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 74,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Salpicão</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 79,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Maionese de batata</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 64,90</span>
-                  <span class="option-label">Por kg</span>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </section>
+        <div class="menu-column">
+          <section class="menu-section" id="carnes" aria-labelledby="secao-carnes" tabindex="-1">
+            <div class="section-title">
+              <h3 id="secao-carnes">Carnes e pescados</h3>
+              <span class="section-unit">Valor por kg</span>
+            </div>
+            <ul class="dishes" role="list">
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Salmão grelhado</p>
+                  <p class="dish-description">Escolha o molho: mostarda e mel ou maracujá.</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 189,00</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Medalhão de filé mignon ao molho Malbec</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 279,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Escalope de filé mignon ao molho de queijo com tomates-cereja</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 249,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Costela suína ao molho barbecue</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 119,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Paleta de cordeiro assada</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 199,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Ave natalina assada</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 94,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Chester assado</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 109,00</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </section>
+          <section class="menu-section" id="vegetarianos" aria-labelledby="secao-vegetarianos" tabindex="-1">
+            <div class="section-title">
+              <h3 id="secao-vegetarianos">Vegetarianos</h3>
+              <span class="section-unit">Valor por kg</span>
+            </div>
+            <ul class="dishes" role="list">
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Risoto de cogumelos</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 109,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Tortéi de moranga ao molho de queijo e nozes</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 119,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </section>
+          <section class="menu-section" id="massas" aria-labelledby="secao-massas" tabindex="-1">
+            <div class="section-title">
+              <h3 id="secao-massas">Massas</h3>
+              <span class="section-unit">Valor por kg</span>
+            </div>
+            <ul class="dishes" role="list">
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Espaguete na manteiga</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 54,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Espaguete ao molho pomodoro</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 64,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Talharim ao molho de queijo</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 79,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </section>
+        </div>
+        <div class="menu-column">
+          <section class="menu-section" id="acompanhamentos" aria-labelledby="secao-acompanhamentos" tabindex="-1">
+            <div class="section-title">
+              <h3 id="secao-acompanhamentos">Acompanhamentos</h3>
+              <span class="section-unit">Valor por kg</span>
+            </div>
+            <ul class="dishes" role="list">
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Arroz à grega</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 54,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Arroz branco</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 34,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Legumes salteados</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 64,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Mousseline de batata</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 64,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Batatinhas baby assadas com ervas</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 64,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Aipim</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 44,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Farofa de damasco e amêndoas</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 89,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Farofa de bacon com cebola caramelizada</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 74,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Salpicão</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 79,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dish">
+                <div>
+                  <p class="dish-name">Maionese de batata</p>
+                </div>
+                <ul class="options" role="list">
+                  <li class="option">
+                    <span class="option-price">R$ 64,90</span>
+                    <span class="option-label">Por kg</span>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </section>
+        </div>
       </div>
     </section>
     <section class="course" id="para-fechar" aria-labelledby="titulo-fechar" tabindex="-1">
       <h2 id="titulo-fechar">Para fechar</h2>
-      <div class="course-grid">
-        <section class="menu-section" id="sobremesas" aria-labelledby="secao-sobremesas" tabindex="-1">
-          <div class="section-title">
-            <h3 id="secao-sobremesas">Sobremesas</h3>
-          </div>
-          <ul class="dishes" role="list">
-            <li class="dish has-variants">
-              <div>
-                <p class="dish-name">Sagu com creme</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-label">M · 500 g</span>
-                  <span class="option-price">R$ 44,90</span>
-                </li>
-                <li class="option">
-                  <span class="option-label">G · 1 kg</span>
-                  <span class="option-price">R$ 69,90</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish has-variants">
-              <div>
-                <p class="dish-name">Pavê</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-label">M · 500 g</span>
-                  <span class="option-price">R$ 59,90</span>
-                </li>
-                <li class="option">
-                  <span class="option-label">G · 1 kg</span>
-                  <span class="option-price">R$ 94,90</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish has-variants">
-              <div>
-                <p class="dish-name">Panna cotta</p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-label">M · 500 g</span>
-                  <span class="option-price">R$ 69,90</span>
-                </li>
-                <li class="option">
-                  <span class="option-label">G · 1 kg</span>
-                  <span class="option-price">R$ 109,90</span>
-                </li>
-              </ul>
-            </li>
-            <li class="dish">
-              <div>
-                <p class="dish-name">Pudim tradicional inteiro <span class="dish-detail">(aprox. 1 kg)</span></p>
-              </div>
-              <ul class="options" role="list">
-                <li class="option">
-                  <span class="option-price">R$ 85,00</span>
-                  <span class="option-label">Por unidade</span>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </section>
-      </div>
+      <section class="menu-section" id="sobremesas" aria-labelledby="secao-sobremesas" tabindex="-1">
+        <div class="section-title">
+          <h3 id="secao-sobremesas">Sobremesas</h3>
+        </div>
+        <ul class="dishes" role="list">
+          <li class="dish has-variants">
+            <div>
+              <p class="dish-name">Sagu com creme</p>
+            </div>
+            <ul class="options" role="list">
+              <li class="option">
+                <span class="option-label">M · 500 g</span>
+                <span class="option-price">R$ 44,90</span>
+              </li>
+              <li class="option">
+                <span class="option-label">G · 1 kg</span>
+                <span class="option-price">R$ 69,90</span>
+              </li>
+            </ul>
+          </li>
+          <li class="dish has-variants">
+            <div>
+              <p class="dish-name">Pavê</p>
+            </div>
+            <ul class="options" role="list">
+              <li class="option">
+                <span class="option-label">M · 500 g</span>
+                <span class="option-price">R$ 59,90</span>
+              </li>
+              <li class="option">
+                <span class="option-label">G · 1 kg</span>
+                <span class="option-price">R$ 94,90</span>
+              </li>
+            </ul>
+          </li>
+          <li class="dish has-variants">
+            <div>
+              <p class="dish-name">Panna cotta</p>
+            </div>
+            <ul class="options" role="list">
+              <li class="option">
+                <span class="option-label">M · 500 g</span>
+                <span class="option-price">R$ 69,90</span>
+              </li>
+              <li class="option">
+                <span class="option-label">G · 1 kg</span>
+                <span class="option-price">R$ 109,90</span>
+              </li>
+            </ul>
+          </li>
+          <li class="dish">
+            <div>
+              <p class="dish-name">Pudim tradicional inteiro <span class="dish-detail">(aprox. 1 kg)</span></p>
+            </div>
+            <ul class="options" role="list">
+              <li class="option">
+                <span class="option-price">R$ 85,00</span>
+                <span class="option-label">Por unidade</span>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </section>
     </section>
   </main>
 
