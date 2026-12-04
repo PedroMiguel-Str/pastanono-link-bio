@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3e8">
+  <title>Ceia de Natal | Bistrô Pasta Nono</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f3e8;
+      --ink: #2d382e;
+      --garden: #273a2c;
+      --wine: #712d40;
+      --muted: #645b4e;
+      --line: #d9cbb5;
+      --measure: 62rem;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 3.7rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.48 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    a { color: inherit; }
+    a:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+    .wrap { width: min(100% - 2rem, var(--measure)); margin-inline: auto; }
+    .skip-link {
+      z-index: 3;
+      position: absolute;
+      top: .6rem;
+      left: 1rem;
+      padding: .55rem .8rem;
+      transform: translateY(-150%);
+      background: white;
+      color: var(--garden);
+    }
+    .skip-link:focus { transform: none; }
+
+    .hero {
+      overflow: hidden;
+      background: #e9dfca;
+      border-bottom: 1px solid #cdbba2;
+    }
+    .hero-inner {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 12rem;
+      padding-block: .88rem 1.05rem;
+      isolation: isolate;
+    }
+    .hero-copy { position: relative; z-index: 1; min-width: 0; }
+    .brand {
+      display: block;
+      width: clamp(7.35rem, 35vw, 8.6rem);
+      height: auto;
+      margin: 0 0 .32rem;
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      max-width: 8ch;
+      color: var(--wine);
+      font: 400 clamp(2.72rem, 7.5vw, 5.4rem)/.92 var(--serif);
+      letter-spacing: -.065em;
+    }
+    .hero-dates {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: .1rem;
+      margin-top: .65rem;
+      font-size: .8rem;
+      line-height: 1.32;
+    }
+    .hero-dates strong { font-weight: 720; }
+    .table-setting {
+      position: absolute;
+      z-index: 0;
+      inset: 1rem -.65rem 0 auto;
+      width: clamp(7.3rem, 34vw, 25rem);
+      pointer-events: none;
+    }
+    .table-setting::before {
+      content: "";
+      position: absolute;
+      inset: -30% -40% -35% -4%;
+      background: repeating-linear-gradient(105deg, #9f4c5021 0 1px, transparent 1px 9px, #f8f3e8a6 9px 10px, transparent 10px 18px);
+      mask-image: linear-gradient(90deg, transparent, black 26%);
+    }
+    .plate {
+      position: absolute;
+      top: 54%;
+      left: 46%;
+      width: 91%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%) rotate(-13deg);
+      border: 1px solid #e1d1b7;
+      border-radius: 50%;
+      box-shadow: 5px 9px 14px #49372631, inset 0 0 6px #fff9ef;
+      background: radial-gradient(circle, #fffaf0 0 47%, #eee3ce 48% 52%, #faf4e4 53% 63%, #88634e 64% 64.7%, #faefd8 65% 68%, #88634e 68.5% 69%, #f6edde 70%);
+    }
+    .napkin {
+      position: absolute;
+      inset: 23% 38% 23% 34%;
+      transform: rotate(-14deg);
+      border: 1px solid #873945;
+      background: repeating-linear-gradient(45deg, #fff4db12 0 1px, transparent 1px 4px), linear-gradient(95deg, #813544, #a9525b 57%, #843545);
+      border-radius: 3px 5px 1px 4px;
+      box-shadow: 2px 3px 3px #64413949;
+    }
+    .sprig {
+      position: absolute;
+      top: 41%;
+      left: 40%;
+      width: 42%;
+      height: 22%;
+      transform: rotate(16deg);
+      background: linear-gradient(172deg, transparent 45%, #364d36 46% 53%, transparent 55%);
+    }
+    .sprig::before, .sprig::after {
+      content: "";
+      position: absolute;
+      width: 94%;
+      height: 70%;
+      left: 1%;
+      background: repeating-linear-gradient(var(--needles-angle), #324c35 0 2px, transparent 2px 4px);
+    }
+    .sprig::before {
+      --needles-angle: 37deg;
+      top: -12%;
+      clip-path: polygon(0 80%, 12% 48%, 31% 23%, 57% 12%, 78% 18%, 98% 49%, 100% 70%, 22% 100%);
+    }
+    .sprig::after {
+      --needles-angle: 141deg;
+      top: 36%;
+      clip-path: polygon(0 13%, 40% 0, 99% 10%, 70% 68%, 41% 84%, 13% 56%);
+    }
+    .berries {
+      position: absolute;
+      z-index: 1;
+      left: 56%;
+      top: 47%;
+      width: 5%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #ab334c;
+      box-shadow: 4px 4px #8d293b, -4px 3px #b44052;
+    }
+
+    .course-nav {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--garden);
+      color: #fff8ed;
+      box-shadow: 0 2px 8px #221d1820;
+    }
+    .course-nav .wrap {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .course-nav a {
+      display: grid;
+      place-items: center;
+      min-height: 3rem;
+      padding: .5rem .2rem .42rem;
+      border-bottom: 2px solid transparent;
+      text-align: center;
+      text-decoration: none;
+      font-size: clamp(.77rem, 3vw, .92rem);
+      font-weight: 680;
+      line-height: 1.2;
+    }
+    .course-nav a + a { border-left: 1px solid #fff6e631; }
+    .course-nav a[aria-current="location"] {
+      border-bottom-color: #ebc587;
+      background: #fff6e613;
+    }
+    .course-nav a:hover, .course-nav a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: .27em;
+      outline-offset: -4px;
+    }
+
+    .menu-content { padding-block: .18rem 2.15rem; }
+    .course { padding-top: 1.08rem; }
+    .course + .course { margin-top: 1.65rem; border-top: 1px solid var(--line); }
+    .course-shortcuts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .4rem .5rem;
+      margin: -.17rem 0 1.12rem;
+    }
+    .course-shortcuts a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .35rem;
+      min-height: 2.75rem;
+      padding: .42rem .62rem;
+      border: 1px solid #d9cbb5;
+      border-radius: .25rem;
+      color: var(--garden);
+      background: #fffaf0;
+      text-decoration: none;
+      font-size: .8rem;
+      font-weight: 640;
+      line-height: 1.25;
+    }
+    .course-shortcuts a::after {
+      content: "";
+      flex: 0 0 auto;
+      width: .35rem;
+      height: .35rem;
+      margin-right: .07rem;
+      transform: translateY(-.08rem) rotate(45deg);
+      border: solid var(--wine);
+      border-width: 0 1px 1px 0;
+    }
+    .course-shortcuts a:hover { text-decoration: underline; }
+    .course > h2 {
+      margin-bottom: .77rem;
+      color: var(--wine);
+      font: italic 400 clamp(1.9rem, 4vw, 2.7rem)/1.08 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .menu-section + .menu-section { margin-top: 1.5rem; }
+    .menu-section h3 {
+      color: var(--garden);
+      font: 400 1.5rem/1.12 var(--serif);
+      letter-spacing: -.02em;
+    }
+    .section-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .25rem .75rem;
+      padding-bottom: .4rem;
+      border-bottom: 1px solid #c9b79b;
+    }
+    .section-unit {
+      color: var(--muted);
+      font-size: .73rem;
+      font-weight: 620;
+      text-align: right;
+    }
+    .dishes, .options { margin: 0; padding: 0; list-style: none; }
+    .dish {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) max-content;
+      align-items: baseline;
+      gap: .28rem .85rem;
+      padding-block: .67rem;
+      border-bottom: 1px solid #d9cbb5c9;
+    }
+    .dish-name { font-size: .97rem; line-height: 1.34; font-weight: 660; }
+    .dish-detail { display: inline-block; }
+    .dish-description {
+      margin-top: .23rem;
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.46;
+    }
+    .option { display: grid; justify-items: end; text-align: right; line-height: 1.32; }
+    .option-price {
+      color: var(--wine);
+      font-weight: 740;
+      font-size: .96rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .option-label {
+      max-width: 13ch;
+      color: var(--muted);
+      font-size: .75rem;
+    }
+    .dish.has-variants { grid-template-columns: minmax(0, 1fr); }
+    .has-variants .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .5rem;
+      margin-top: .15rem;
+    }
+    .has-variants .option {
+      align-content: start;
+      justify-items: start;
+      text-align: left;
+      gap: .15rem;
+      padding: .5rem .58rem;
+      border-radius: .22rem;
+      background: #f0e7d7;
+    }
+    .has-variants .option-label { max-width: none; }
+    .board {
+      padding: .96rem .9rem .85rem;
+      border: 1px solid #dcccb4;
+      border-radius: .35rem;
+      background: #ede3d3;
+    }
+    .board .section-title { border: 0; padding-bottom: 0; }
+    .board .dish { border: 0; padding-block: .43rem 0; }
+    .board .options { margin-top: .5rem; }
+    .board .option { background: #faf4e8; }
+
+    footer { background: var(--garden); color: #fff6e6; }
+    .order { padding-block: 1.55rem max(1.7rem, env(safe-area-inset-bottom)); }
+    .order h2 {
+      margin-bottom: .55rem;
+      font: 400 clamp(1.75rem, 3vw, 2.2rem)/1.1 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .order address, .order p {
+      font-size: .91rem;
+      font-style: normal;
+      margin-top: .37rem;
+    }
+    .whatsapp {
+      display: grid;
+      justify-items: center;
+      gap: .14rem;
+      width: min(100%, 21rem);
+      min-height: 3.5rem;
+      padding: .6rem .8rem;
+      margin-top: 1rem;
+      border: 1px solid #faeed8;
+      border-radius: .24rem;
+      background: #faeed8;
+      color: var(--garden);
+      font-size: .94rem;
+      font-weight: 740;
+      text-align: center;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+    .whatsapp:hover { background: #f0dfbd; }
+    .whatsapp:focus-visible { outline-color: #faeed8; }
+    .whatsapp-number { font-size: .8rem; font-weight: 550; }
+
+    @media (min-width: 40rem) {
+      .wrap { width: min(100% - 3.5rem, var(--measure)); }
+      .hero-inner { min-height: 15rem; padding-block: 1.65rem 2rem; }
+      h1 { max-width: 10ch; }
+      .brand { width: 9.2rem; margin-bottom: .5rem; }
+      .hero-dates { font-size: .93rem; }
+      .table-setting { right: 0; top: -.5rem; }
+      .course { padding-top: 1.6rem; }
+      .course-shortcuts {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: .7rem;
+      }
+      .course-shortcuts a { gap: .75rem; }
+    }
+    @media (min-width: 48rem) {
+      .course-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 1.5rem 2rem;
+      }
+      .menu-section + .menu-section { margin-top: 0; }
+      .course:last-child .menu-section { grid-column: 1 / -1; max-width: 42rem; }
+      .course:last-child .dish.has-variants { grid-template-columns: minmax(0, 1fr) 15rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#cardapio">Ir ao cardápio</a>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <img class="brand" src="data:image/webp;base64,UklGRvo1AABXRUJQVlA4TO01AAAvtwEuEFXxXf9//t1YkvJWlfT5fI+uG9PbzDib//8v/L4/39/39ztnzrm9v1GkWZ2pZj0YV3AXU8iNoZeKxKDQCOPIFfTeheE3i25UVaBCF9aocdaLofCsvZzCiF4MCoRmcXmWexgUGEeXL0KWpVnci+hFLVuRHR9QNJ3O4gJlUgW9CGPKnvUV3SUa41HgyJ3KA4bf4LpBUThTabbelDi5i2fxX3AQoinoxSixozlBL8ZJXb6BbJAwou7iSOUzmw930c0uOJqol7tfBzK9d+Eqz2Z9IldQLrpw5KhAmSr7gWUoHyW+5liTOxIYfDW7cSR+IM/qoLdT13AXwdzFKPxEAgtjbAWiN5/ZCu6i2X0w3KJAUDiqSNiz9GoOphfz9eyL7dk0u2ffNPsJ7JqlN1eh2XxQZAwuPMuJDkaYwvwQNboI41owDnyD414rptxIkiRJ1qSm6lnV3VO7NJy/ea5vSZIsSZJsi/7//+rN617VP9BtCe1pQsQUAABAlEZLTvg0uHUidreuA8GBk/xJ+0muB5yu5cH1YLauu2cs7O7YrVtuSa63Pw6+JoC/dKJrwJgagKsB47/oTELaNrkuWLtTdfiSv2iML229tM/SKkV7Kq0jBSZ9URh5pIvmlHWkDnybwi2X9l5q+VJ8gDd2qgHjJEyt9ZAgjnm1vphVA8a6VQNG250Yo/K+AOBzcg1hnBLGHkLthxgLs3ZLge9K5UmRQfsi/OHzxkxLAqH2sWioXIi0L9K+SntlodS4YuQdVdq6RYukbpC2VupvbXOoMlEyi1QSvidq/AdgcUullklrlq1X6nVhUAoEMbOE8HaLlO1Gioc5zCzP9EWLFi1qZ6nU4k1eAr5xUCY7miyzzHrZeqR1Sj1tkbLWF7PfWKlAJvcIaX9J+x+AtP/kOpJ0xZPutJb2j1yejtK80v6V6q5v8SYRKTBZmkvaxzp8A22lcpkrhfNIeyHtcZdA2nNxZDBL/UPa37FYLNA6Go1GpdvFzO+tY/GO8aBSVrfFLaFMP9FaRMOCLtJeW9NhKRY0F6atSjuSVbXA9414JkwqMBk3IyFMurOVABBI+yTXxRS+weyOdGfw3jJ5Mn+yUCzMIPWhtubgEjwgIctVTQhRnSHNLuuXWm9IfS3e5HWk3bZ4E5ktCLlGiPLthCqluwFrDl/zq6+xSC0fUpj5TMi6KEKYwk/Bo6VtljYYSHtZYDOSoxZpqY/a1XqIP8TiZ8j7y3VJGhoXV3FpmuDfF/z6jZR6Rq5uabfeTdYdae2y9kuklGbQjAi6dI8AICrtvrXb2fYLAJ5da8fMZri0N1ERmY4SVwQjmZlzasNMVlqWC2ueZOWZEKZjZu57BYT9aZj5vm8CpT6BtKZV2V5gmVo6VDTvHWmAv6plG6UNTtags0Wrqv0QmyGr8RucCFk1AGuHXSmRUxt+ZNe9PTGSmTlXWiMsEjkS8IO0J5aHHWNz+r1dYMvyIN35JLMvboWw5tMhTCcszxgU1XpDSm0Jccy9YCc4l2ap/SI6w+Mnl+IDFFSVZt3nDwLq8GOiBVMq6sDEellNcsq+CPgUSFtTDWChhdJSDqO3J6Stt9X8BSjdw8raD/MdTZezPxBSkAjhSFjzhBMhkM0X7gCkHfSZx8mFIIVXYxQsYVpRIGt16po+SLpz0j5ohCpaa2FGxXhVS/CAKRDcVuaKqQ88U271x0jrkq7vcrnunGTNZzecJNdda96U1n/FMbIa5KyrBiDN81yfwyRt67C7V59yQfxrVDliIdp49rlTcoxrlm5KJHLv+yd+IgTS2aIi+Mycwi2Szl05k9XmBMh1OTWZFL5B0lWUgA7ypT6Qs96ardLeaFv00RkRP6cOX7IIhkW562z2JiXSUA3XtTXbLCuwUCJgzhvBhEQ4JhfN61P9YmtXmsXOCr9eJaqvEJL3K41Lx0m9Ju2q3Oqk3ZsgmmfodGYWItLzCh2wtC2QBqeiHPGgbK5BxqUNjRQPUYW5o1aVddkG0WpzMxjJepI3daK4HRstbm87ajjXQTQmnNea2OFyesrjCkBHs5tfOakOb0zStT5y9l66+y35fT64Fvg64wKJlNVEe1aum1m4KuFO3ifI9VYHcquTsWJJIDAzN8TCJk5Ox/dONX4Kb8Lm5SCt5b5OBH+SYbvFN1TaO1v/O1xZCoAdt1tZ2r4RK5Wmt0xurTek/1yuw2dXR6HUsUqp9hukDty2obV2StsuDsjSVRvvJ0/O2LFWMp/7HSaoyOAT5DLd9w3ZuGRxuVU5OTU/EFO4BfVjlu3wnDEnBExf5YjoZAvZ7kjb/yslpN4SCFEZtr9/XK53LZ1YuxIckVqWBILU3/uAjF+Rwk9+E1YWXGqrnuXCKIkU6c4ViQvT0JXWrKr1hpSu8mp/MVPmr9+oWQxKXS31sWg14jLuN9+CkCV4wJwagDPssP3m2hZEFYCuK0LgubOI7f1Ew2Qhw0Jh5vuAvzVr8TR3hGnZnB+tO43YMVOPdfAFAH8YPjiVzJWu4kCQ87Y/hx3mylZvEzfM4haHNnydPND6qe3TTWYJHlAm71ZpjgB07KD6Y0RkPz/L59CX4gOsEAUQ/dD9PlJafpGmAOm+CoNyXWlH3JNfvYMLbKEkKuuucYmbbKQflrBN2BxPq1I94Yy8QalDQER9DXulaCd+ITtu8Ajbo14WirfKPA119BnppIQFoSP2FYWB7rhQ6tnzn5/jsauJO+IAYqvVY/ZnrpanQPYzfNeMhczyotUdta8gTtSyutgtlgc1O7+VjVfKi59eQBj5IvwWve5RqcFctaUGAL3w0UsCgZ1n9bR1HxhCgShNNRxfl0gPeRfJZS4KQAbSrCeIEKyfYLfNy6sBaGvW1AQi2wsslH6CAr1qHwtDOxMrT5o0aZqF4huCq5M2WW8nr8rMw0S7MuPJSePdu2WwrUIIhKc7OZ2Zk++t6+fYci3OGM3+qW/El5Tre5NW2Reybh/NqdAMXA726DICIg2HeG+2rTqFN85Zllym5wBAvKgXtV5F+idZ6yFuwwUapLVznzX1siSH0eJNXAgA16/KtJFI+QQFrN3gff7EP6R1seDd6i5sHI+fkMKPyczMu1mes9q26r768ZfsId2ZT9AbjVN0gzVPqN6b4EZSbYGlKw0z86jv0AWNZasT7bisC4dK9UTrixeRnBrFsawI9gul7a3HId8N+07FjoadEAWALf/zvo16EcHW6Z3krP/pIA1y8m21j+WFhsNZcRYATLaQZRRsUlBYrdCWbvJDEWYQ7ZY0ePTcufVXsJKdw/Z6R9SXMI2Z+cFjjssWDauUNrJHMStPHb2s6juIdrN25Ng8IdDcS9rbOFGHd/46/bMPl4YumHHiOZwKzUfOgb3EIsVSfAAO2V+B+G/bOzBDrgwAxF/d0jBvRqD2sSB9Y1r26KNBThat+iOXBAKHt2C1AEBgecVJdph4YJRC89owIwQuyCosLCysSjJtmhT6Nk5W9JMctW2nBKunFxaoygqn2zg3q9AnmKd36veRrcSLiFLDqdAMbA67VLsIgcehZ+1LXFfgYLjMXg2g8oFZzMxyq6M6pGtGNTw0CvJwudVLoJZxmL2p5QDwm1Ww49XnKvSJofxG/5SusPd6rmEXLd7kPGIFo/oE0YYBIO/EBmzfiOqXjvFTeOP/PlFekPFLVynjsEtIXwAAk0UwOESRghiFIwrSF5seCrtUh4hMw27eAfJEpk2jQwFAOuvPMmwftSURXJR+yTmxj4ZdF4nS1PwFyOGf1hsAtHRlE0KpBb7vpphTnK6o+YF4HezWdG7ns5uJK4noQMrcu68G0GYln8niLkT2kHRLp/fuDPLFlzTyOfzTN9A2uZDaX8zkUM1LFNLQ+emJBtKVB7YuDX129bJjiV4tqU3HA0DXQT7TswNiXlY6xTxcGqxBzhGirOII9L96DADKRck49A+JUXr/dIS3fTkAyHS3S7K7ouQBIa09l7hH2gAAfXYjVhpp+SDP8tIn3rdqBjJY+8/yORJbz4H9ulIXlq6mIK4d6Yi2mwBAVNqeBuxuUuoNkMIMxrYED3ilBvTcWazOldZIWavUpEsKLIKqQcZuXZ8j8pxlYK9+KbtY8wNRLkSxWvph0u4AoG8rZJfr8A2U6z0RO4SZuYmsowGA0Y3YYcUcIpDyB6dHJwlX+DiQBz6oCUekd3GU+AW5blQdprh/usETZtC20UPY7amakAupx8y54jJEAXStDdHsdHaMqPz+6ZG7v0UM5ILbExyZgzNhP7YRuzldbn2KXdKK3JwCk8p2zgSAY1/KbufMALkBM5v9KwHIGpGQwo6l2w2yZ/t0SF9rVkVBFj3X48hsPwN2LZc56UrB2orb0gQz06KNj7n0Q6Xuapqqsq4DgNhPT7qWwi2oJOIWspnN4E0AzJltHOVI7aNOMOmPFH5MOl6DlGVpZTgyPUs3BUSvOnzJ7Gr7rorXpwkp3MK6GoBew09NE+O2ZZqw277lFYP8WnczH70lgDwRAp8dN+pCaAtXcrpz3OYaZFcLkgxHaNsFsGtxFbC7LUVzKc5NC27aF+Qu01NR3zYAkDmFXe80j1rDcL3NAXSc6rHzqZqo/v7pjlrg+5YByC0tSDYcoZOuA9l/B5f6HaiYmgb4lm7ShBalManHWFxeACD4Dr5720eJyVO4BuDGxIBAuvICdp54CMjDCtMbVU+Jgux5leEINYviRNDDd0mULKDk9IigpwFN64Is6supt15PABhdwa5XjQcp3bVRxtKcCQCuXIIH5BB/5QLqKSadkZS2+XEg+ww2HKkzm4FsPoTdNXIdBf34pdOADw0IbXkGTsVCRAEAubz/ObsvMT1OBC/ni5oBaDOLQ50YELGVOH1pvvlkkMdayTIcqWWvBi0t33cpS7QRhZx9OamvFviOByndm6NT0cffBgDH5LiXOAGkNLjqWfUB5KVgpgkldyOQbe5OZzRqDlK6v273OFKNiOzuVLP12WUJlLjiWj/1ieR3pJ7ip6KjGwMIfha7PyuTiN6+FB9A3A4EQGxZj0OdlUdt6KUvSpcBGR0ziiO2YjRIvatxyXsY6PgrOdVPvw5k5tacivcLANxQ6J4RRwHItZq+rhLAbU04VLMyyNj7c7rSE6KLUR+XxRHrn6cp6Ww7ssvr91HsOyn1rXQ4tUEiNVmrFADGsPu7tSGCkavOA3DSDhxye7nuUjOz0hez+oAsmsWRa/EmHQva8oo9t0YGCrn0fqrLPRikNLQfp+LklQDKZ4dhYpS4fse3BFAtItOE9sOfQ2hxK+R0ZVKuQyBFwyZy5I6y5hXQ+Xuxy/V6g86XEMapXj6Xkk1tPj01lb4WQGaxe6XSBmEPRgpRyukFggfVgPEccnIdkF92fvpir3zq/jkRJJHbUXFKrlvvEKP0Cn6qS1wAsvNYTlU/AcC7tXdPnpw4cegWzQAcUcihL70TJWdPTvpiQ5DHPpkjd9jNoC/cgl2udxLonVpzqr93E0pmT1mqSlwH4Dj3avyFzzKwx7Z/GoD+rdnFbTUlSsPpyoo5lKiSZOSYuTGFaB1lLvkWpwsoLaIkmerMGE3c1ZBT9woADip2rW134ixh2jjQWZjCuFB4KMiDLAhJX1iYExAlS3PkTpOFgI6K4LPLS/cBLdfzHTnVD+kD8pa7U9mLAiCeggy3EuvAni1t3TwA0p0pYxctZEWpJybSFYkTQG5lIsfIZQoUowtd+gKAF3UadPSxfioq261Tp06dik8OqKd0shd3ug8E+KnknnkAbjUutc4nZF2S7RyANtPYxRoAbA4yeH9OV969kMhry5E7axPQ0YnsrnnBBErLdiOHU2/FK9r0/4zP+IzPsBYK+tg3+Qz7mxy6sUkd3ksA9G/ijv/1YLemo0ce8Id9c3ZzvTzqa2WlL9p2J+qXRU5iQyjfbZxLFoS0Ad3/Xk7Flqng+rs1SR28dF0N0eAG7izdi5D28TO01hYem+6G911B6geZ9MVU2PVUjtxD8hTBiexue2ntoLv8cE7NN1a7FT04N5VwrTekEd++1kMCu/swTdh/swp2U7yIsNRJyXLN5PTldyW6XBQ5OZtDeX1fd0adEVDlc5ORZnLGVTnw2+4zd+TIF1JaWuPckfa5I0daKH0Wp1rjs7urCvcW6mwLs9jV80Df6qUvkgcTct3JihyZ3AmqM31XfCGKCSCDr7gk/yFwhC/FB3iRtI7/cKN+RkFOWpua3JbTbv9HQ61XyHWlZXPK2mEiGJy+LNuIuNWLmNIZUBaNY1fHHgtSW7M6iyM8Z9cXA7h+mLNVnkM9rQb4pGFDmjnoXwtmsZtmZEBZc6gwnZFzKdGDI7ZhXBFYusm4YVK4BUUgtXTXV+cIbyDdbrn+BoBexY4aiNYOUjTMQhan3f530aq/R8rv7Oo57wZST+X0hsxe4gUR014aDOV2ndhFs8V2ILXc6os5wr19pKGwP+0LAN6R7GjdqbWz0rAh/aE+vtSd8zX17YpdShbuKI80iZRBFoTkmLTBLx1i8Sa1aiteRBaaiPgCgBetjZBBixTzjEChexgX/J+1N0i9TAU7Tn5+/kfc8c96VNtfmRMOYyGzGvbsVuw08RiQ+nYOYw0AVp85SN5R+11WkHouDlTrWbzJ7GrhpaC/ou9KoQjG7zb65YfHOx/7oeeXuTK95bRC4yj5LkP61vgNLgyjdn7RzXMqy+/Mf61l0DmR4D2RSOEWRsq4LaEUbeQeDr1q0h8HMvbqYewwZ+B3kNbUq3t5NF553M/+lYbZTBMhuEOEcFxIT5bOBvKtko7aVlL9x7n2PUXQZZleKNq7A+PR8snj31DBzN7wU0VpLGRlRVbL5lDqiz13vlWcyk7hjWcX691+SxTK6GOmhVb2XXfPz1641UWqWuDbUK4GWY7KzA+VyUu4lPO6s6wdBvWl3z8CWC4TIQ9qhBghUKDQtR82+SGZWm9I7x0Dmf3/FrL6pob1KzWUQZuGhX0XfUZMx9beNIQdDgOphUHsNFe6MyD1g4w7RsLURb1fBXW090o5h/zoXlF91/2HRZJZOVD1PoddrboO9FslQyu7e3wMTrVorc8KxX/ocwBA1y8lkrNnxGHP3mZNNxISKbvsBcfWfDIrAr6VtrWLkOK6UL5JSw418f69NexaFrJfLiuTVrIujcN59/GyLDHYH+Y7yrq/pqIWShw9M5/KHM6uVm28ZRTOq8cXRQEgODGS+rYBrSfI5LG7sydQonlW4VDNpqd0R4iBMEMo9x4Esn89W5VFeSVQTt7ChQq5zPmAdoRLkuGrw5csmst2fG5kjAgU+nQTym5jKkG++BQJYaweeu0EuP6IKifJMVHQQUMn3mqgn+67sv4pMbi+ZwSZO7QCJyzFB3DHs2YN6N7tQ0mmoEAuBKHPaerMXKOpU3KZedw6MTi0vB0hmVaHaYRs7dzrha/Gb3ADbJkWb2JEFPeBsu4SPCA7Nn2nnhTAHnytb1XGavEi8ogAyvwPHSOX/pI8R5s58e+3F3BXYNNTnbQuobLns4v+/LM1aG1Nh8z6XS3PuEzc0QYRtJs1n0LZ6yJ2dz1pKKXfwCE26JENpS564umyfras+FgAuqGz4V1AZrdg5k/4czWcbhhK8vxNoM68TVr+oy3P8CYAcK0fNhbBeA4AvVqDCPCX1YroVHa6FB9g+IiTYrDrg8ZMM6z0DzlOg/6y6/TLMVxg6SbtZFfjQEJaH6D7hpU2fAcH/gqaurLKBc9C6d5QlvzUf7jAGAnfr+YkOD9yzB1RhX6o505yA01JZ631hhRCLfA9Nw5l7KcenWBOChEdDmADz0lSunLQ6+SyaXsLAJ3fUSGu4hDW3GcylPq01g2Y/X6NAdxcFr7c4wGgcmIyfJfNg/LsJXhAlb+bheJLMjXIVw1Yz2O1byGrMZTLrZLL9h2loQ4OWJ7V414IRMdYmBUlrvFVw7uAjL6AQ09snw1av7ZFku0/POZArnvjIqdpVyjfbRy7O3wB6K08Z4VyHY1C3XEg2wuuALD7KCeNFlDVn8JmYHMAMWseb7SVYqSz3IsroQ4ey3ZfWiWAOcPCx7/yOAAo/wWNqgyzX7b+D3/QaUMHu+FLt1srYo9mZvar+rbd/vheAegu1qy+McEOfRH8EiivmMl0yxKV7uGrluIDXBAA6zb51zXx3qrkNaDlutM+tNxu1s4NOjhtHNNXxVVREQKOXCFQVBH7z9ld/1zQcnqeyY4Lv0UAOpoNPN2zGUsLAaxV5SAp6xBI/RWN2WJvANLQN+Ty06kLd3aU+A7iwkDrycDahTYWJddAyfMjgFO4RQsBQGfOuGaNPb7FjDnlGrprPRdm9oHSmvbz93uepZtetM6lRZUB6L2u3+OqAnZqttsEtJZ5oxMrh1vmVtUdx0rzV+8F3NzSe2+QT/QU338BpaVsMCElpa2vBB0beg4r5cmJqo4piJymy0FpzZYyl3aYp3hqDQAc5bxdFPSLr704QPbLDDPzCACykFJVotVfTM2ZyYObA/iyI3O5bxE1vtBJ8vTuoKOXvOOrEJ3q2cZGgcmzIsG0kAYHCHU5F8wYrdKxaACHWqp3uRWsZI3z2bHpIJ0NdPCKpqy2TK0Vd33XGjBK3agP0PjZXDY3FG8o6MYtOVTfQmke6J9ydRkrfeEKoZwsTwpHrJG2TivyJFLY5W0DKvZodppYNgb6L12jqlN/YF8LQm0rA2iTQ/jtX7ZOY5D6e/mzTgJQeUeSzciAmsoOzX55oPWAmr8Ac6R1QO/dyvb1okD1TCJnx8JwMC/BA267VuBIv8lYDv3oxnA1uuBDHzq/nuFQGy0HWl9yN6tHfSiUH1qoOudKoLMoGfM9B1Hr+JTFm1iiuJpDNbOPBR2zsKiK1TU/EPurLD2ajJymPaG05okav8G51LQn6Lrv4uh+laCDNZYEAvPG5cCldXhjmc1PBdC7gDlZ8f7SlXWNQ7ndXzDttQAuHJlkProIZFFfJ4N7QXn/ucytHg+IZpEdzWPePwB6FTMnO33opdly1peFhf0KKyWvPzsz78LulXkldd/K4rSbmtD8M7RK6+Cu7pWTM58044FCct9/SIHh0FteAeW/05cdXjVBkS2CwUrvO8ShV2vA3CFGXWMIT7SToLtMCemiNqCDrUrZ4QsCxd7Lc8QaUZpAccC97PLtUUp/F+MkhTehGejgF+Qwc4FwRQHQZ9uZ7Y8AsEvLnU8/vigOh8HIimU0cGe3NZlHfRWQ+mTjYLfDQOvN/npm9k4UFwbkv8TiTSrcA8B/OGTKxAFFUaBoWHiYOdn+V7Zu8ai2n7Lj3dMNu3h0YyhvtkgpHpUNZfLEmbFzawtCh5V57O6oCwLF6MvYofcUKF/fQHVIJnD9Dsz8Dpo6j9qri+L+uaEsyX8DrgOtf/BN7LDgB4PWFmfwIqfiOCil2+W5VCoaDHrBLHZYC3yltWtKL3M329uvFgWCXjJ78gCUiDaSHQBAEFV03fFvDQDRvOctxQdgZguZedQmS7M6sVWgkO6BhDC2T+9RCej8tQ8AIA09qToAgMzH+mELs7crlBN+OIfbvFdn0M2ezE4fPE9R/SmsrDcasCb6swyz+Yog9Ui2J28F3fHrcajnBopDO7HTwZWK5VL4MZkdm63bXRUGYVCgmCNhKrtsITuqOCHhwL84AH3Sfd4EM126bWM418deueePp6T9025MDIheXcbM9caDtrTId7BKOeiDWjGdaNhTw7Hu9fRBHqfumXNUUs/VAJ+w3SvVDjqvdkjYqRFm0JRew1fkvgTQQ3OZuUy0VioqMpuodSyeQOkXNglFBP0tQP//g9lp4tWgo88wjpLtMvUA91q2AR0IyWOXC94K9KNms8NBmaDzb2S1mSltz3GVmojl/2ZDv9UOyb1KKLnunFcOaOlOFzKzWTZK9ZrJ6nvWAh0XovAVzC23OSyPCrL7D3jH2l/M9DmVmzW0YkFrDnfVvwlaP6yBo1pvSJ8BeuEhrLSQWQ2821/AzHx3G6rzXray46EQIecQ+x4GOjbSczQ4X7F7Fjv1T81GIEzrmukWKG6pcGtQnuK1hQ5yHgA6unLSAbN/d+0QZwPoaRH0S8SLyEkes7cCyPiVXQBc15eZ+RM2AanX8FTeHprSZ5axU9O+1RwAJd/hfvJI2y2XU/+qzUDrNbywicg+UHFcMTs1u2oqKgwyit3kugNMECFg+5/fhTqgpW3sH6aYt3oIyXO14qlN2GnieNAHfiw7brU30Luva+NkIaCjJ7LL/lDQeqRxkIJC0TyKF07iEL9rFNDCIKY/pYSKXgjguAczM0+X7hzoPoewWkJKJug+0zjExZUAfpLPaeOuWlG3gsN9kzQYpI5ZKDGOPiUTtGjwMKa9twugN/x4wkp2lLq5gJmr6oPW38uE8EvyQGfLI5UdW8iKKw4ucLR8XeDY+ey2uVgr5tZz6+g+ClmOYlaX9tZUl4EcYpPLATx+U8p7Opw2+xy2y+QerljXVyWfCDr+WA4xeSuAjiIyOW0sbga6fH8O+2NjFDaqYqdVrwYds1DKShGMPKDrDkyuDPprMDMLEXVUZP7D7Hz960HrrTxHq98MevLO7HTYpRrxdp5r07YDHX00uy1KEyhWMw7eMQr6gkQo/3lHAG+ZoLaudjL59/dtw24GvWXND0RW98tT1C8MZa98AL3bpw3+CE3pP6I0bGWXg/6yT2CnxsKc7opjshTDxgMda4fEEOYEKtifmQsvh/KUpLOcE7RCNNe97NSXSx8oVkg4afJ6DX1mAbttRmiFzN4st6qkwaC7S6CyOucs0Ds14hBLbwbwqrFMJn4BHAaWFeQyM5vPjFGdG7La+wWgRcM+hEP03xtAYJGO08bihaAXSEjhsI+NK/6IKkdL1wVt7dwrMZ18YAD9xKOYbNKb6nIRs7FwZaB4iy3YsXdkHLT+9r6jDpmg85dmh7lrRIHd+rLrQ5qDjn8suy0Pakxxc46D2eWUHuOFYM4PALxrDrVXiQP9VqVsP3oO6GWqHEzbRPGAslD6ZQNYWJw2mG00pZf1wpZ8b9BnWMhipwWnaYU1a35DfsEp5B01H5gnXkQwPSSTWruUedWFUG5U5ewJJVBmvj07rfmBuDZo/Y8bB54ozYHAnIez+28SKH5mmVvJzwWtR7La2wB05qocYsuvBSBWO7KYTKwGh6KNbMr25Faaqm7Bar+HpuIv5RCb7AJAi0vnpw0SptYFffk5HPZpeyvWznLiPe/FoEsGMT3ucuDveZ6vWKmckm634dy304rgVHYsIawr1LKdTzhZUy5zoKmF01jti+DnA9nv6LvXcg7o7B/Obg9prDhoaQctiyi9oR9CQi6TBvBHFFAPLXEw+bmG2DkP9NBcB59XBPrPLQvBiJKXA5Du0ThOGxdFqWwRDA7/O2rFPsbJYNFcUG6VoLyhAXBbKSuF6DTRfTGzCPpkKHuu7qjwZ2pV7Ans0FgouRB0sKdx0KIXgBd9PLvuy6WH8rYC1yZqxYBcB6+LUXfuzCHOrgZQ3Y9J772h1ufV+J/xbK96AGhrOnZk9agnaiq6MYcoIVyWBUD0HU3aMOx6kMEZyfAlbgVd8mB2uMO+UM6ZxaR/v+5As89jpRkA8icU8rCzoV7WOCkQVaqh/m+znPRrBuXZTVn9KQsBbc3qKnb/niLFHzeQ3S6T1gFar8IOrwE9viyEiusBBB/sUevlOdjsHCZFCLpTwQjj4HmdQfcqDiHnrTSAV1RxmmiOjFKy4N04/OPaKHbxHEy6TSu0OHZ41F5FQPeNjarqBsrSTSb3JYGqy6rsMDnycXB4rnEw5DAoo+cb1SHjAYyfxu6bHloh3eml+ACuSUiZrJi3BA/ooEwarDiZnefcqgGs3ZfJ3PeGOvPJTJ7zE0A/8lms7rcTlLd5zhJvEgNQdBGnjQ8uApk320TA/Eoq2J7VDcRVHIXy23VisuI3BvTnFrB6ZiXR5VcaiZxKqO9vnFjIKgG0Iv5KVmf9f1q1exNW1vwFeJ0Giq7iMN6zEHS2xZvIrsulh3JD42D9TOohsqM5S1wcA5AvkcL0VXmquEWQT20fo0TzbMzq9cdDvQ87NkJEeQDif6qfNkzYCqS+9nfmCBSi0tTke1WJFcuhDFY0RJl0ZwNgbid2KEKoiVt98SJyOaiDjdnhIOmsQGZzRf+7VTkXaCjvksljZdPbNJAnk2vCsXJA6dU818rGK8rFmcEO24qGUQd0cmT2zwMQbONRuWdCfUQWkzf1BP3PZqnOOR5qa+ce6OzGOQCwQRmniUYEv9KmccVNHIlDQR9aqkjeXgn1SePYXrBGDDhoPjv0fyrseTe2rA+HeY1UxuJNXAhM3n+G4o8wioJdo1BfN0ox7ngNvGofj8NYIRcCeqeL2PXheYqutcDXiYWSKHVYEyf+c0sABK8vYDqFWzBZZe0cz2T6fE0J8/xwVjZ5etTBJp0ctb4BgN79XThtXLouyKL1OBK9pyoeYCjfQmk+gBcTQTtjK1j2cCA21XOSszvxVvdsroELo1T/YQqz3klA3pdZgge8QbEr09NX7g4gRjzOQibTu71VAMTPy+UwGmHagNJfz3fv1EDxEuPEMrWm1kw4MFv0AqDrVzB91GlQ6pU9asIuoGX2liqypKuIweG7tXcyfEsAaFPrIZ7TxjJrVmnizvP9iGiyr+JzmfRXKQGw0xGEXC+nMTMXCDNKQ4FAujP//I3v4qBttq38odIaNVDyf0j7RI1uovicnsAZpyfuyVQI0VEJIZBsbgA3XEqMnkTVekPaTAPBNTkczpofiD1BS2fblF03cplAWzu3RAo73V5h6TF2+Mp5AHD2pqzcOU8lGnwfCGC6eI5C2mZDDVsnCsSuiFFn5TgQLyIOA4C9t+C0sQbglo3CHrXMmMsR2bRIsQ7hWSjuAsBSp4hsudURch1NMnP7rWKAllv9tZPjorVmKXI3gD06GUDR+/+/nambq4jkcw8CXrUoweJFZKXityamb9MKQN1DDiUsK2K7efKWAKKiSko5nOZETemTffe8YxS33OTIQmmUGuApEg03AQDp7g9nZe5tUFbOZqXFLYlTwecw+QmbBcBzrt35QmrfSQr/ZV8LAKTaX2bSBv9b5cGuD27CkTlOdUyCmXPPPwiANR1jm/a3aQvFzKYOX/L9AwAfOnghMOFTFC3ytQ2AluvOzkaenBh1UntbwSJpH4G8kQnmWSrpymylPSoBvNt6y5cQtUNi88bK9RxA/HfL4bAuwQP2Bl00jd0vq6t4mHE0sJz6Wp/vh4lU3586AYCWBjdidatKhd7gKNWLQB9Yh2+gLfGEnhq40LKCqmn5VH4jKuv0YwGgaLbPEWlM2F7WDKTU/pYcoVnXKzIHGb/ip2YDkOuFODP8mZm2+HzO/SX7akDLrXtIqxhQ+XyqcDMNOnjA0cwS0idQky3eRGauJ62yO5A5McnMQ7ooFtaC2cZLgaBXdwRw2EXcojshgs7MBdt3AVC+Rg6Hd/8YpUf4YThnnkIihx3X/mJmCRUTqvaZOedDXhsAQP3hrC44GMo+s1gtRKE43IIQZr7pR1cDqFz0BQDPpb2pwPKKc5k5d+e3igNA3YGGI9Esf/oavyQ3PM+WhYB8pHgRyZHqya1eAdEsu254AwDsnsIbz3xRtQ1D39GaVbKhAILbJEzl2QHQpQ5fMpEjlzkAnf+zS5n5njkUHlM8bOzaGphnYZbHzDzpeoWee7J0p5sBiD7tHuYbH0dYusmrAbit140DyPsragDA4S07C/QNFRzGd+lDXTjL2Si59VCoPvlls0eeZe0wAIgOqGCH/+8EhR7hO3iBpiDMUPMX4G6njg4AFH2sz8xXUzh8hRRuuYR0UbJlsgFAX/pG/IzmiDSvK9I6T4jShKNRV5Dz3sFEDK+sFdAaQOzVLZn56AVEEAWAzkNrfiAyXzUBiIsQMLO3qmgn4iBjM+RJSTIz51rzikLPmdcZ0OPf3rDdiHZSAWgAmHBGFjNvPZkoufUhCzSAXvslOcwSwqupqEU6DmdOGypzfWc8NaYJ6I6ieQPYS3o0YYdL8QFeAeVxFezwU6oVf8NC6awxAEH972+YmefnUdDx8gD2Lyvr8LM4MndsBgBtxoXhotEg95Yc1XDkXnSAyn7spCbMzO27EqRU18gqZq63L4Dm28rk7X91mwD2oOfIeobJ2pFVSZEdN2jJSguZ3VUA9Lz9j2JmvqM/QetDb/Q53HuIhlG9x4Ul+Qhqp1DmzkCIsY1uTLLTvr0UX1ZEtnFScLyCvlBcxU2ZbCDcMU0pg31fVMCRaU7Wttgvca/1oSA3sZBtOIK9FcsdvMXTBnls976eVnR/K3lvms/MbBpmA0BUgwwWrrw+q8tElUUd9LFIUcbqUVsFDvK+ynDD9how/ulOYq84msPfTxpK5I3lsBprlVAH3vchMQS+aKGjaN3nZbHzcZ9HZb80yY7XO8hJ8JutkmDl+tJgR7rxz64wHKHJh8Cut3fLtG0DUjrbWMMRPf30z9O24KBvJDvaUnwAVu72roGtUrTWJ5Qx7X1XuZAAdPm8U+5eggc07LTsYtFcRLT5A4cYdloobkWbaFu02QrPTrLy7fsroo8UJS/jCLz7eltsRCI8PPs5BKTl+yHwlPFRRfnZwrR9DYeYXCMPwIvXaphk50beUd9NU8HCPWt+ILLTWm9IrzhD8agbpNu9o+GITcwggvu5lCtEVASy/yt9jnBvh42v/UlfRbrd95vZgJ2OO33zR9y2bIscdugvwf9n7y+1YqPLx9d//crvX5zLoSbfftLBM668xsKcYo9DzL13e7nMJ1wgzLDKkFx2aHa+/E6NaLY0eNFuhiPR/JK14vHM8wo4zFVyq6esne139UMwq5//kEP79HnkjDGyo93kc+gF8t7UUye+3XEtfQ7V7DBmrS/b+cDHS+tot77PznOeu65094qaSfdo7aGr9PU4gpNXEo96tjvj5DLlwa7/pCmcKn2fQ08UJDlks2ZO2VE+u5xskPDZXc9wyDU/EEXQ91nx/J2zOFJN7W9mbCeCv3WSw/7MeQQOECX3nDHzf9y+uPicL8A/eMORbSr6zba4xTML2MVk+5br16vyObL9X0BU7uBGgydsqWGPSnemgjPqFjIbE5CGNgopPThV20TzrBea9/1/UiXIEsvLzeEMu//M67rb7mqdDrF4k7Jt2vKKc0PwNr32WA17cLk8qB5n5Etf/rRP6Lzg2gbpkAKZvTbcOXVNB+YmEXRrntgJdP6DhnFG32u59YM9To/OzrfB2rlPGXvfN+R6hYXDhg/80HXkQmKgq9dp5PMXtfT2ybYB5Q99k5PerU/JhQFonT+gxX/MXzQz8QxrOohQo113tXgTc/mLdh4tLb/3WziLNz7rHx9cyl801BQ+PAXlZzzmiBlrSxuUW8/P/EZjnveRQ5YEguEvimqSBaWlZQn+0iL2661nIVME494m1H+cdZQip4mv8vrubGHWSksXUKOyEja/MGuUIlE4yoFfWGpcyK0FvqOYuWBSlrrQpxpkJRwkskY5KcvyHORmTXeQLMzKVSzFByhMOPCyCjJe5qKh/e+MxbN7v6GebUTX70qVrTr6Xir5Obfu/bjYHtUvPLWKmf1d634rWx2+ZLnu9tw8i/rm1nz8gx0MfOQVnVywSL3Wyob5JU96Ut2eXes+6Ul160qDxYsIYs2teq7sqyyUdF3DwVHrrDVf5a9R91xftVLXJ/1PowizYteJDjaue3xVRit56pzg2H/n6qFrS0Ojcquv+YHIzNdgW6qJaJa8q4iyFUuCZsf/YOGOt4gefk0Bs/d6WLxq26y7EFi6ySOepx+jSpwJvY8LPfAww2x5xbKQhQu3exy++0JZloWH3ktM6YIbKlT7YF0HDerj/VWHSGdFyRCVCD5w4SrUnwNp+aqcmxHbIoNl3nFCdF0J4R5zmchs0UaOt22IFRUz8ySXYvN7lHeUyzzEZy6ceMAPLiMsU9vEi8i7Ai3LNYXCJarlN+kS/wlZblxtmEvr1av3NdfGN69Xr945ns2coRdEN3Zyq5MrHBghUPB4rGgcBPha44gfjB4qEfTDM/UpuRmrTftAuvIcJjuVMjMPxbYK0Sx5Fm+ybWB17GKP7eboBDN7os5iom3WXfO+ER5SaNse1qxSnRy1LO83tjzs5W4IKzZMls1AHb7LWN1pXvPz43L2lCqmYl0nMxwUHifVfr/KWz4/EB3c/AhIV1YDcLY/B8sqEtasktPzof0z781YnadnVrDz0PwBkNbehB07WW7r5eLtTAjDtjvgaIuUwW3JSGkX/DVNDu0uT0q4XhesW/qu0Z/vQOaNVo+X9vmXhDIr7/L2whXp80xGqlQajJNNmCp6RRuyW6Ke1fxAtFB6oLQ3m4bQMPotksXNutwbIWWj8/rxxVq6MyY8BavGRGSyKJne5T9Wya2uyvKMwfi5zvwXYUXz5Mf1bJqRmlZy1xYcJnmkxvKf79p/ex8IWPMEfckoR2VXiAtbic1WGONHxtiYaK1lvPyC6jp8yeEZlP29C3nYnOw63DzVA9asBb4/IRC1y3dU8RklS3MNwF0R3TgjJSG8svuscM1Gr6Zh4Fnz4qcaJwNFw0SDs5hbTSgaFxHTD9YbMycvQQ8/HP41elvDfA02NIqPW5P/38nVgxxNjD4xwSxEGf3x0zNQvzL7OXuF68bgocXh8E+M1l3VQWIDnG6Ym+yuRcgjYuvJRRXMLJMbO2luOB48p+T5zLx4QuNixQ5rcvLqQLT2SQ4kfH9p9Icz8z1F5YszUE2lvY6KEIayoYOZeVcys4Sw7tmDwsGl1mzG16gBuOfpg4mZmxwoRNR6r9att4LM3tII8MdAWtMzp7RuPduajuBF4bAICkb/WXtNmTLwTQJp6w31cWsyi2+mdw1O9/5wxdjuB20xZcoUCSlPxQZexsm7Daf5IVyLPagleMD1q2cxc5l09yDEaMLBU/K/rEzeibBmlc0IM2jEy+Ody6Po/ksioLg5AtG85eXlcY2nFrjX5HoEneMdO8c1WhQ64Z8Vt3b2KZYVoofNOxi6Y3l5eccAmUtnnFiEoPPkwYpkDcDZ9o9+/6OItrE2qzMzrxidJyFckeu5YeTSR086jxq2VuzK0wYMGPCNBhyKW73wfZlo0VsO+EYDBgw4fkLlYPdWCSx1HnzagNNO+0a5+TELWY5qAO5b6F3em/qHJ2ff9o0GDBgw4LTmuNhknHI2x9mtjW36iM8tZmYLQnodONYwc+mfjF+QtI0bDWnttb+YSRSu8MBJLvDc8dgEB9saRvfNYnLg4QctH7ac8YEQlWG7dzz+FEPcGtpRD8Cyhu3e74ZLcp3wzGaxTFzMzP6u+uBcJh+LW+ZmnPjBN6OXRQX9ii97/82jJZKjMrP30GjjNzRav9WAWNHWTL5XTyzs1rplwd0ye3Wb4W7wS/NA5Eob1CsyPepS/cFhe/94kYSpTP9w0TybTGPmdhgtRH3N7bcLVV2zvAN5pE0oGc60hJQDJ+/liCfGALn0zDyu+V1jmW46J2ahJAPF91jrVLWuzMzfI3rLh3jMzIXnTojm5d8Z9H+CT5lGf8SdQfYf1CX2U2a8g2H2RJ2hPuGu//YcIiGXGbBmFTPPjzcuUPDt0XntHY1wUh/iXGZLXILvahSTRutuhnkfQJMWrlR50lXgtL9KsRQf4F1hYaFx1OStgBHMfHsg172bFP6fo4/4AoDPQPGag6TbvdHZ0uDjt/+ahskagPslF6zd+5iVV2WHZbOfMmPfm2+1UNqemdkXwRCluchWb9Gpowh+1j5z35+ZJaTcIZKfUC3BA24/t6mj97qjlSKx3x3TbGWbjbQglNXyjrpoO5+59R1/59yR9hTeOGbvZ90xhHlNC6Vv+BRWDxppoTjJ/CsXfaxH8Kbt7riK2Yy94yONgo9ut31pRoqZTdJj575nOGTP4y/t/y+Rq2/Swjd2GfVeKdyi+Sncwvnz589fPJ9cPJ9cPN/FFvNDXDyfXDy/RYtX/vZXq61VenWYv+LVbn/Fq5f9hN9nyGWHXDYkFV922WW7ZagmTRSSu8263boJgVJxtz23WfZApIELv978wS0Gt0jVHTp8SsbK4lWve+S666a6O9OGFqlu8OAM1kSLoN+6W7f0gFzI12vRIrW16JDCG5+hyrJ41R/ZLfXJpU8bLGTO/2Lm9uy2556p6iPXXbFHmvAZX29+ixRuQYtUPjiDNXFPy/K6rdvtSDe3OVLZ7cgjjzxymyO7HelwmyO3OXKbbkeS3bZZcUTnNGLwzi1aDA69w2D19x5Mfu/B5PceTH7vweoW8zNeH7mn+iP3JD9yT/Ij94zQI48ccWda8CYWslrMH9yhw+LFHTp0WNzB4WJ7h8WLF3foML8D2aKDffH8xfYO8xcv7tChw+IOHToMbtHBgsQM1fTvP+jhz354Kh/U4f8474Hnpfo7diwuLu7UqTh1D8tQfWn/f2n/fwmrAQA=" width="440" height="185" alt="Bistrô Pasta Nono, Cucina Italiana">
+        <h1>Ceia de Natal</h1>
+        <p class="hero-dates">
+          <strong>Encomendas até 20/12</strong>
+          <span>Retirada em 24/12, até as 18h</span>
+        </p>
+      </div>
+      <div class="table-setting" aria-hidden="true">
+        <div class="plate">
+          <div class="napkin"></div>
+          <div class="sprig"></div>
+          <div class="berries"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="course-nav" aria-label="Etapas da ceia">
+    <div class="wrap">
+      <a href="#para-comecar">Para começar</a>
+      <a href="#para-servir">Para servir</a>
+      <a href="#para-fechar">Para fechar</a>
+    </div>
+  </nav>
+
+  <main id="cardapio" class="wrap menu-content" tabindex="-1">
+    <section class="course" id="para-comecar" aria-labelledby="titulo-comecar" tabindex="-1">
+      <h2 id="titulo-comecar">Para começar</h2>
+      <div class="course-grid">
+        <section class="menu-section" id="entradas" aria-labelledby="secao-entradas" tabindex="-1">
+          <div class="section-title">
+            <h3 id="secao-entradas">Entradas</h3>
+            <span class="section-unit">Valor por kg</span>
+          </div>
+          <ul class="dishes" role="list">
+            <li class="dish">
+              <div>
+                <p class="dish-name">Bruschetta caprese</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 99,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Bruschetta de cogumelos</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 119,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Bruschetta de presunto Parma e gorgonzola</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 149,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Carpaccio de filé mignon</p>
+                <p class="dish-description">Acompanha torradinhas e molho de mostarda.</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 329,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Torta fria tradicional</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 69,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+        <section class="menu-section board" id="tabua" aria-labelledby="secao-tabua" tabindex="-1">
+          <div class="section-title">
+            <h3 id="secao-tabua">Tábua de frios especial</h3>
+          </div>
+          <ul class="dishes" role="list">
+            <li class="dish has-variants">
+              <div>
+                <p class="dish-description">Copa, salame italiano, presunto Parma, queijos parmesão, colonial e brie, uvas verdes, amendoim japonês, ovos de codorna e pepinos em conserva. Acompanha torradinhas, chips de batata, geleia de morango, caponata e molho de bacon com mel.</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-label">M · Serve 2 pessoas</span>
+                  <span class="option-price">R$ 189,90</span>
+                </li>
+                <li class="option">
+                  <span class="option-label">G · Serve 4 pessoas</span>
+                  <span class="option-price">R$ 319,00</span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+        <section class="menu-section" id="saladas" aria-labelledby="secao-saladas" tabindex="-1">
+          <div class="section-title">
+            <h3 id="secao-saladas">Saladas</h3>
+            <span class="section-unit">Porção para 2 pessoas</span>
+          </div>
+          <ul class="dishes" role="list">
+            <li class="dish">
+              <div>
+                <p class="dish-name">Mix de folhas, muçarela de búfala, tomate-cereja e pesto à parte</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 79,90</span>
+                  <span class="option-label">Porção para 2 pessoas</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Mix de folhas, queijo brie e pera</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 89,90</span>
+                  <span class="option-label">Porção para 2 pessoas</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Mix de folhas, queijo parmesão, manga e tomate-cereja</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 69,90</span>
+                  <span class="option-label">Porção para 2 pessoas</span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="course" id="para-servir" aria-labelledby="titulo-servir" tabindex="-1">
+      <h2 id="titulo-servir">Para servir</h2>
+      <nav class="course-shortcuts" aria-label="Categorias de Para servir">
+        <a href="#carnes">Carnes e pescados</a>
+        <a href="#vegetarianos">Vegetarianos</a>
+        <a href="#massas">Massas</a>
+        <a href="#acompanhamentos">Acompanhamentos</a>
+      </nav>
+      <div class="course-grid">
+        <section class="menu-section" id="carnes" aria-labelledby="secao-carnes" tabindex="-1">
+          <div class="section-title">
+            <h3 id="secao-carnes">Carnes e pescados</h3>
+            <span class="section-unit">Valor por kg</span>
+          </div>
+          <ul class="dishes" role="list">
+            <li class="dish">
+              <div>
+                <p class="dish-name">Salmão grelhado</p>
+                <p class="dish-description">Escolha o molho: mostarda e mel ou maracujá.</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 189,00</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Medalhão de filé mignon ao molho Malbec</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 279,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Escalope de filé mignon ao molho de queijo com tomates-cereja</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 249,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Costela suína ao molho barbecue</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 119,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Paleta de cordeiro assada</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 199,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Ave natalina assada</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 94,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Chester assado</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 109,00</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+        <section class="menu-section" id="vegetarianos" aria-labelledby="secao-vegetarianos" tabindex="-1">
+          <div class="section-title">
+            <h3 id="secao-vegetarianos">Vegetarianos</h3>
+            <span class="section-unit">Valor por kg</span>
+          </div>
+          <ul class="dishes" role="list">
+            <li class="dish">
+              <div>
+                <p class="dish-name">Risoto de cogumelos</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 109,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Tortéi de moranga ao molho de queijo e nozes</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 119,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+        <section class="menu-section" id="massas" aria-labelledby="secao-massas" tabindex="-1">
+          <div class="section-title">
+            <h3 id="secao-massas">Massas</h3>
+            <span class="section-unit">Valor por kg</span>
+          </div>
+          <ul class="dishes" role="list">
+            <li class="dish">
+              <div>
+                <p class="dish-name">Espaguete na manteiga</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 54,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Espaguete ao molho pomodoro</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 64,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Talharim ao molho de queijo</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 79,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+        <section class="menu-section" id="acompanhamentos" aria-labelledby="secao-acompanhamentos" tabindex="-1">
+          <div class="section-title">
+            <h3 id="secao-acompanhamentos">Acompanhamentos</h3>
+            <span class="section-unit">Valor por kg</span>
+          </div>
+          <ul class="dishes" role="list">
+            <li class="dish">
+              <div>
+                <p class="dish-name">Arroz à grega</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 54,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Arroz branco</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 34,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Legumes salteados</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 64,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Mousseline de batata</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 64,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Batatinhas baby assadas com ervas</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 64,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Aipim</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 44,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Farofa de damasco e amêndoas</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 89,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Farofa de bacon com cebola caramelizada</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 74,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Salpicão</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 79,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Maionese de batata</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 64,90</span>
+                  <span class="option-label">Por kg</span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="course" id="para-fechar" aria-labelledby="titulo-fechar" tabindex="-1">
+      <h2 id="titulo-fechar">Para fechar</h2>
+      <div class="course-grid">
+        <section class="menu-section" id="sobremesas" aria-labelledby="secao-sobremesas" tabindex="-1">
+          <div class="section-title">
+            <h3 id="secao-sobremesas">Sobremesas</h3>
+          </div>
+          <ul class="dishes" role="list">
+            <li class="dish has-variants">
+              <div>
+                <p class="dish-name">Sagu com creme</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-label">M · 500 g</span>
+                  <span class="option-price">R$ 44,90</span>
+                </li>
+                <li class="option">
+                  <span class="option-label">G · 1 kg</span>
+                  <span class="option-price">R$ 69,90</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish has-variants">
+              <div>
+                <p class="dish-name">Pavê</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-label">M · 500 g</span>
+                  <span class="option-price">R$ 59,90</span>
+                </li>
+                <li class="option">
+                  <span class="option-label">G · 1 kg</span>
+                  <span class="option-price">R$ 94,90</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish has-variants">
+              <div>
+                <p class="dish-name">Panna cotta</p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-label">M · 500 g</span>
+                  <span class="option-price">R$ 69,90</span>
+                </li>
+                <li class="option">
+                  <span class="option-label">G · 1 kg</span>
+                  <span class="option-price">R$ 109,90</span>
+                </li>
+              </ul>
+            </li>
+            <li class="dish">
+              <div>
+                <p class="dish-name">Pudim tradicional inteiro <span class="dish-detail">(aprox. 1 kg)</span></p>
+              </div>
+              <ul class="options" role="list">
+                <li class="option">
+                  <span class="option-price">R$ 85,00</span>
+                  <span class="option-label">Por unidade</span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap order">
+      <h2>Informações para encomenda</h2>
+      <p>Encomendas até <strong>20/12</strong>.</p>
+      <p>Retirada somente no bistrô em <strong>24/12, até as 18h</strong>.</p>
+      <address>Rua José Arnoldo Klaus, 60 · Campo Bom/RS</address>
+      <p>Confirmação com 50% de pagamento antecipado.</p>
+      <a class="whatsapp" href="https://wa.me/5551920067188?text=Ol%C3%A1%21%20Gostaria%20de%20encomendar%20a%20ceia%20de%20Natal%20do%20Pasta%20Nono.">
+        <span>Encomendar pelo WhatsApp</span>
+        <span class="whatsapp-number">(51) 92006-7188</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const nav = document.querySelector(".course-nav");
+      const links = [...nav.querySelectorAll("a")];
+      const courses = links.map(link => document.getElementById(link.hash.slice(1)));
+      let current;
+
+      function markCurrentCourse() {
+        const cutoff = nav.getBoundingClientRect().bottom + 28;
+        const hasReachedEnd = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+        let active = 0;
+        for (const [index, course] of courses.entries()) {
+          if (hasReachedEnd || course.getBoundingClientRect().top <= cutoff) active = index;
+        }
+        if (current === active) return;
+        links[current]?.removeAttribute("aria-current");
+        links[active].setAttribute("aria-current", "location");
+        current = active;
+      }
+
+      let pending = false;
+      function scheduleUpdate() {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(() => {
+          pending = false;
+          markCurrentCourse();
+        });
+      }
+
+      window.addEventListener("scroll", scheduleUpdate, { passive: true });
+      window.addEventListener("resize", scheduleUpdate);
+      window.addEventListener("hashchange", scheduleUpdate);
+      window.addEventListener("pageshow", scheduleUpdate);
+      markCurrentCourse();
+    })();
+  </script>
+</body>
+</html>
