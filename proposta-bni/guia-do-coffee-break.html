@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3e9">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="A proposta de coffee break do Pasta Nono para o BNI com atalhos por categoria.">
+  <meta property="og:title" content="Guia do coffee break | Coffee break BNI · Pasta Nono">
+  <meta property="og:description" content="A proposta de coffee break do Pasta Nono para o BNI com atalhos por categoria.">
+  <title>Guia do coffee break | Coffee break BNI · Pasta Nono</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f3e9;
+      --white: #fffdf7;
+      --ink: #26352d;
+      --pine: #243c31;
+      --pine-dark: #182e24;
+      --muted: #596359;
+      --bronze: #ae8255;
+      --berry: #713a3e;
+      --line: #dfd8ca;
+      --sage: #e9eee4;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.54 var(--sans); }
+    h1, h2, h3, p, figure { margin: 0; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
+    .wrap { width: min(calc(100% - 2rem), 70rem); margin-inline: auto; }
+    .skip { position: absolute; inset: .75rem auto auto .75rem; z-index: 4; transform: translateY(-170%); padding: .7rem 1rem; background: var(--white); color: var(--pine); }
+    .skip:focus { transform: none; }
+    .masthead { border-bottom: 1px solid var(--line); background: var(--white); }
+    .masthead .wrap { min-height: 4.1rem; display: flex; gap: .6rem; justify-content: space-between; align-items: center; padding-block: .24rem; }
+    .brand { width: 7rem; height: auto; max-height: 3.15rem; object-fit: contain; object-position: left center; }
+    .contact-top { display: inline-flex; gap: .35rem; min-height: 2.75rem; align-items: center; color: var(--pine); font-size: .83rem; font-weight: 690; text-underline-offset: .25em; text-decoration-color: var(--bronze); }
+    .hero { border-bottom: 1px solid var(--line); background: var(--paper); }
+    .hero-inner { display: grid; gap: 1.2rem; align-items: center; padding-block: clamp(1.55rem, 4vw, 3.2rem); }
+    .recipient { color: var(--berry); font-size: .71rem; font-weight: 740; line-height: 1.3; letter-spacing: .09em; text-transform: uppercase; }
+    h1 { max-width: 13ch; margin-block-start: .56rem; color: var(--pine); font: 400 clamp(2.65rem, 9vw, 5.45rem)/.92 var(--serif); letter-spacing: -.075em; text-wrap: balance; }
+    .hero-copy > p:not(.recipient, .price) { max-width: 32ch; margin-block-start: .86rem; color: var(--muted); font-size: .95rem; }
+    .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .45rem; max-width: max-content; }
+    .hero .price { margin-block-start: .88rem; color: var(--pine); }
+    .hero .price strong { font-size: clamp(1.85rem, 4.35vw, 2.3rem); }
+    .price strong { white-space: nowrap; font: 400 1.63rem/1.12 var(--serif); letter-spacing: -.03em; }
+    .price span { font-size: .79rem; font-weight: 660; }
+    .hero-photo { display: none; }
+    .layout { scroll-margin-top: 4rem; }
+    .category-index { position: sticky; z-index: 2; top: 0; background: var(--white); border-bottom: 1px solid var(--line); }
+    .index-label { display: none; }
+    .index-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .24rem; padding: .35rem 1rem; }
+    .index-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .32rem .28rem; border: 1px solid var(--line); border-radius: .26rem; color: var(--pine); font-size: .8rem; font-weight: 680; text-decoration: none; white-space: nowrap; }
+    .index-links a:is(:hover, [aria-current]) { border-color: var(--pine); background: var(--pine); color: var(--white); }
+    .index-links a:focus-visible { outline-offset: 1px; }
+    .index-links .detail-link { display: none; }
+    .body-content { margin-block: 1.2rem 2.25rem; }
+    .body-content > section + section { margin-block-start: 1.3rem; }
+    .heading { margin-block-end: .65rem; color: var(--pine); font: 400 clamp(2.05rem, 6vw, 3.3rem)/1 var(--serif); letter-spacing: -.055em; }
+    .menu-cards { border-top: 1px solid var(--line); }
+    .category { padding-block: .8rem 1rem; border-bottom: 1px solid var(--line); }
+    #cardapio, .category, #atendimento, #composicao { scroll-margin-top: 7rem; }
+    .category h3 { margin-block-end: .65rem; color: var(--pine); font: 400 clamp(1.44rem, 5.05vw, 2rem)/1.13 var(--serif); letter-spacing: -.034em; }
+    .category:target h3 { color: var(--berry); }
+    .category-content { display: grid; gap: .8rem 1.4rem; }
+    .items { display: grid; gap: .38rem; align-content: start; margin: 0; padding: 0; list-style: none; }
+    .items li { display: flex; align-items: baseline; gap: .63rem; min-width: 0; font-size: .95rem; }
+    .items li::before { content: ""; flex: 0 0 .34rem; height: .34rem; margin-top: .45em; transform: translateY(-.11em); border-radius: 100%; background: var(--bronze); }
+    .menu-photo { overflow: hidden; border-radius: .26rem; background: var(--sage); }
+    .menu-photo img { width: 100%; height: auto; aspect-ratio: 19/9; object-fit: cover; }
+    .service, .composition { padding: 1.05rem 1rem; border: 1px solid #cdd7c9; border-radius: .32rem; background: var(--sage); }
+    .service .heading, .composition .heading { margin-block-end: .88rem; font-size: clamp(1.7rem, 5vw, 2.35rem); }
+    .service-grid { display: grid; gap: .75rem 1.2rem; }
+    .service h3 { margin-block-end: .15rem; color: var(--pine); font-size: 1rem; }
+    .service p, .composition p { max-width: 65ch; color: var(--ink); font-size: .92rem; }
+    .composition { border-color: var(--line); background: var(--white); }
+    .footer { background: var(--pine); color: var(--white); }
+    .footer .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .9rem 1.5rem; padding-block: 1.75rem; }
+    .footer h2 { margin-block-end: .27rem; font: 400 1.8rem/1.12 var(--serif); letter-spacing: -.035em; }
+    .footer .price { color: #f4d8a9; }
+    .whatsapp { display: inline-flex; min-height: 3.3rem; gap: .72rem; align-items: center; padding: .55rem .8rem; border: 1px solid #f7e2bb; border-radius: .26rem; background: #f7e2bb; color: var(--pine-dark); font-size: .89rem; font-weight: 730; line-height: 1.25; text-decoration: none; }
+    .whatsapp:hover { background: var(--white); }
+    .whatsapp:focus-visible { outline-color: #f7e2bb; }
+    .whatsapp .number { display: block; color: #455647; font-size: .8rem; font-weight: 640; }
+    @media (min-width: 39rem) {
+      .index-links { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      #cardapio, .category, #atendimento, #composicao { scroll-margin-top: 4.25rem; }
+    }
+    @media (min-width: 45rem) {
+      .wrap { width: min(calc(100% - 4rem), 70rem); }
+      .masthead .wrap { min-height: 4.75rem; }
+      .brand { width: 8rem; }
+      .hero-inner { grid-template-columns: 1fr .82fr; gap: 2rem; }
+      .hero-photo { position: relative; display: block; align-self: stretch; overflow: hidden; border-radius: .38rem; min-height: 15rem; background: var(--sage); }
+      .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; }
+      .category-photo .category-content { grid-template-columns: minmax(0, 1.1fr) minmax(11rem, .76fr); }
+      .menu-photo img { aspect-ratio: 1.62; height: 100%; }
+      .service, .composition { padding: 1.3rem; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 58rem) {
+      .layout { width: min(calc(100% - 4rem), 70rem); display: grid; grid-template-columns: 11.6rem minmax(0, 1fr); align-items: start; gap: clamp(2rem, 5.4vw, 4.8rem); margin: 2.6rem auto 3rem; }
+      .body-content { width: 100%; margin: 0; }
+      .body-content > section + section { margin-block-start: 1.75rem; }
+      .category-index { top: 1.25rem; overflow: visible; padding: .92rem .6rem .63rem; border: 1px solid var(--line); border-radius: .3rem; }
+      .index-label { display: block; padding: 0 .5rem .47rem; border-bottom: 1px solid var(--line); color: var(--pine); font-weight: 720; font-size: .88rem; }
+      .index-links { grid-template-columns: 1fr; gap: .08rem; padding: .35rem 0 0; }
+      .index-links a { justify-content: start; padding-inline: .5rem; border-color: transparent; }
+      .index-links .detail-link { display: flex; border-color: transparent; background: var(--white); color: var(--berry); }
+      .index-links a[href="#atendimento"] { margin-top: .4rem; }
+      .category { padding-block: 1.15rem 1.3rem; }
+      .category:not(.category-photo) .items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1.25rem; }
+      #cardapio, .category, #atendimento, #composicao { scroll-margin-top: 1.2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#cardapio">Ir para o cardápio</a>
+  <header class="masthead">
+    <div class="wrap">
+      <img class="brand" src="assets/logo.webp" width="440" height="185" alt="Bistrô Pasta Nono, Cucina Italiana">
+      <a class="contact-top" href="https://wa.me/5551920067188?text=Ol%C3%A1%21%20Vi%20a%20proposta%20de%20coffee%20break%20semanal%20do%20Pasta%20Nono%20para%20o%20BNI%20e%20gostaria%20de%20conversar%20sobre%20os%20detalhes.">Conversar no WhatsApp <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <section class="hero" aria-labelledby="titulo-proposta">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="recipient">Proposta exclusiva para o BNI</p>
+        <h1 id="titulo-proposta">Coffee break semanal</h1>
+        <p>Uma seleção de preparações artesanais do Pasta Nono.</p>
+        <p class="price"><strong>R$ 30,00</strong> <span>por pessoa</span></p>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/mesa-encontro.webp" width="759" height="1350" alt="Mesa servida com alimentos e bebidas" fetchpriority="high" decoding="async">
+      </figure>
+    </div>
+  </section>
+  <div class="layout">
+    <nav class="category-index" aria-label="Categorias e detalhes da proposta">
+      <p class="index-label">Nesta proposta</p>
+      <div class="index-links">
+          <a href="#sanduiches">Sanduíches</a>
+          <a href="#salgados">Salgados</a>
+          <a href="#panificacao">Panificação</a>
+          <a href="#mesa-de-frios">Frios</a>
+          <a href="#doces">Doces</a>
+          <a href="#bebidas">Bebidas</a>
+          <a class="detail-link" href="#atendimento">Atendimento</a>
+          <a class="detail-link" href="#composicao">Composição</a>
+      </div>
+    </nav>
+    <main class="wrap body-content">
+      <section id="cardapio" aria-labelledby="titulo-cardapio" tabindex="-1">
+        <h2 class="heading" id="titulo-cardapio">Cardápio</h2>
+        <div class="menu-cards">
+          <section class="category category-photo" id="sanduiches" aria-labelledby="titulo-sanduiches" tabindex="-1">
+            <h3 id="titulo-sanduiches">Sanduíches e lanches</h3>
+            <div class="category-content">
+              <ul class="items" role="list">
+              <li>Sanduíche de ossobuco com gorgonzola</li>
+              <li>Sanduíche integral de frango com cenoura</li>
+              <li>Misto de presunto e queijo</li>
+              <li>Misto quente de queijo</li>
+              <li>Mini hambúrguer com cogumelos</li>
+              <li>Torta fria</li>
+              </ul>
+            <figure class="menu-photo">
+              <img src="assets/sanduiches.webp" width="1013" height="1350" alt="Mini sanduíches em pães dourados" loading="lazy" decoding="async">
+            </figure>
+            </div>
+          </section>
+          <section class="category" id="salgados" aria-labelledby="titulo-salgados" tabindex="-1">
+            <h3 id="titulo-salgados">Salgados artesanais</h3>
+            <div class="category-content">
+              <ul class="items" role="list">
+              <li>Mini pastel caseiro de carne</li>
+              <li>Mini risoles de frango</li>
+              <li>Enroladinho frito</li>
+              <li>Croquete frito</li>
+              <li>Bolinha de queijo</li>
+              <li>Arancini</li>
+              </ul>
+            </div>
+          </section>
+          <section class="category" id="panificacao" aria-labelledby="titulo-panificacao" tabindex="-1">
+            <h3 id="titulo-panificacao">Panificação e especialidades italianas</h3>
+            <div class="category-content">
+              <ul class="items" role="list">
+              <li>Focaccia</li>
+              <li>Pizza de fermentação natural</li>
+              </ul>
+            </div>
+          </section>
+          <section class="category" id="mesa-de-frios" aria-labelledby="titulo-mesa-de-frios" tabindex="-1">
+            <h3 id="titulo-mesa-de-frios">Mesa de frios e acompanhamentos</h3>
+            <div class="category-content">
+              <ul class="items" role="list">
+              <li>Queijo parmesão em peça com lascas para degustação</li>
+              <li>Salame italiano</li>
+              <li>Pães e torradinhas</li>
+              <li>Patê</li>
+              <li>Manteiga</li>
+              </ul>
+            </div>
+          </section>
+          <section class="category category-photo" id="doces" aria-labelledby="titulo-doces" tabindex="-1">
+            <h3 id="titulo-doces">Doces e sobremesas</h3>
+            <div class="category-content">
+              <ul class="items" role="list">
+              <li>Croissant de chocolate</li>
+              <li>Pudim</li>
+              <li>Bolo de chocolate</li>
+              <li>Bolo de cenoura</li>
+              <li>Mini churros</li>
+              <li>Romeu e Julieta</li>
+              <li>Salada de frutas</li>
+              </ul>
+            <figure class="menu-photo">
+              <img src="assets/doces.webp" width="1013" height="1350" alt="Mesa com preparações doces" loading="lazy" decoding="async">
+            </figure>
+            </div>
+          </section>
+          <section class="category" id="bebidas" aria-labelledby="titulo-bebidas" tabindex="-1">
+            <h3 id="titulo-bebidas">Bebidas</h3>
+            <div class="category-content">
+              <ul class="items" role="list">
+              <li>Café</li>
+              <li>Leite</li>
+              <li>Chá</li>
+              <li>Iogurte</li>
+              <li>Suco de laranja</li>
+              <li>Suco de uva</li>
+              <li>Água saborizada</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="service" id="atendimento" aria-labelledby="titulo-atendimento" tabindex="-1">
+        <h2 class="heading" id="titulo-atendimento">Atendimento</h2>
+        <div class="service-grid">
+          <div>
+            <h3>Dois profissionais</h3>
+            <p>Levamos dois profissionais para servir o café e atender os participantes.</p>
+          </div>
+          <div>
+            <h3>Serviço quente nos dois cafés</h3>
+            <p>As preparações destinadas ao consumo quente são servidas quentes no primeiro e no segundo café.</p>
+          </div>
+        </div>
+      </section>
+      <section class="composition" id="composicao" aria-labelledby="titulo-composicao" tabindex="-1">
+        <h2 class="heading" id="titulo-composicao">Composição semanal do cardápio</h2>
+        <p>As opções acima fazem parte da seleção disponível para o coffee break semanal. O cardápio de cada edição é definido com antecedência, em alinhamento com o tesoureiro do BNI, considerando a variedade, o equilíbrio e as necessidades dos participantes.</p>
+      </section>
+    </main>
+  </div>
+  <footer class="footer">
+    <div class="wrap">
+      <div>
+        <h2>Pasta Nono Eventos</h2>
+        <p class="price"><strong>R$ 30,00</strong> <span>por pessoa</span></p>
+      </div>
+      <a class="whatsapp" href="https://wa.me/5551920067188?text=Ol%C3%A1%21%20Vi%20a%20proposta%20de%20coffee%20break%20semanal%20do%20Pasta%20Nono%20para%20o%20BNI%20e%20gostaria%20de%20conversar%20sobre%20os%20detalhes.">
+        <span>Conversar no WhatsApp <span class="number">(51) 92006-7188</span></span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const nav = document.querySelector('.category-index');
+      const links = [...nav.querySelectorAll('a')];
+      const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+      const desktop = window.matchMedia('(min-width: 58rem)');
+      let active = -1;
+      let queued = false;
+      function update() {
+        queued = false;
+        const cutoff = desktop.matches ? 85 : nav.getBoundingClientRect().bottom + 24;
+        let current = -1;
+        for (let index = 0; index < sections.length; index++) {
+          if (sections[index].getBoundingClientRect().top <= cutoff) current = index;
+        }
+        if (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight) {
+          const target = links.findIndex(link => link.hash === window.location.hash);
+          current = target >= links.length - 2 ? target : links.length - 1;
+        }
+        if (current === active) return;
+        links[active]?.removeAttribute('aria-current');
+        links[current]?.setAttribute('aria-current', 'location');
+        active = current;
+      }
+      function schedule() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+      }
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule);
+      window.addEventListener('hashchange', schedule);
+      update();
+    })();
+  </script>
+</body>
+</html>

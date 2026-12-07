@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3e8">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="A proposta de coffee break do Pasta Nono para o BNI com fotos da mesa e das preparações.">
+  <meta property="og:title" content="A mesa do coffee break | Coffee break BNI · Pasta Nono">
+  <meta property="og:description" content="A proposta de coffee break do Pasta Nono para o BNI com fotos da mesa e das preparações.">
+  <title>A mesa do coffee break | Coffee break BNI · Pasta Nono</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f3e8;
+      --canvas: #eee5d2;
+      --white: #fffaf0;
+      --cream: #f2e6d1;
+      --ink: #332d26;
+      --green: #283c31;
+      --wine: #652b37;
+      --brick: #a04f43;
+      --line: #d4c3a9;
+      --serif: Georgia, "Times New Roman", serif;
+      --measure: 73rem;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 3.75rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    h1, h2, h3, p, figure, ul { margin: 0; }
+    img { display: block; width: 100%; height: auto; }
+    a { color: inherit; }
+    a:focus-visible, main:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    :where(section[tabindex]):focus-visible > h2 { outline: 2px solid currentColor; outline-offset: 5px; }
+    :where(section[tabindex]):focus { outline: 0; }
+    .wrap { width: min(100% - 2rem, var(--measure)); margin-inline: auto; }
+    .skip {
+      position: absolute;
+      z-index: 5;
+      inset-block-start: .5rem;
+      inset-inline-start: 1rem;
+      background: var(--white);
+      padding: .5rem .75rem;
+      transform: translateY(-160%);
+    }
+    .skip:focus { transform: none; }
+
+    .hero {
+      background: var(--canvas);
+      border-top: .3rem solid transparent;
+      border-image: linear-gradient(90deg, #385744 0 33.33%, #ede1c8 33.33% 66.66%, #964d44 66.66%) 1;
+    }
+    .hero-inner {
+      display: grid;
+      gap: .95rem;
+      padding-top: .85rem;
+    }
+    .identity { display: block; width: 6.5rem; margin-bottom: .5rem; }
+    .recipient {
+      margin-bottom: .36rem;
+      color: var(--green);
+      font-size: .79rem;
+      font-weight: 750;
+    }
+    h1 {
+      max-width: 12ch;
+      color: var(--wine);
+      font: 400 clamp(2.35rem, 9.7vw, 5.95rem)/.91 var(--serif);
+      letter-spacing: -.075em;
+      text-wrap: balance;
+    }
+    .lead { margin-top: .61rem; font-size: .88rem; }
+    .price {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .15rem .5rem;
+      line-height: 1.21;
+    }
+    .hero .price { margin-top: .7rem; }
+    .price strong {
+      color: var(--wine);
+      font: 400 clamp(1.92rem, 6vw, 2.8rem)/1 var(--serif);
+      letter-spacing: -.055em;
+      white-space: nowrap;
+    }
+    .unit { font-weight: 700; font-size: .86rem; }
+    .hero-photo {
+      position: relative;
+      width: calc(100% + 2rem);
+      margin-inline: -1rem;
+      background: #7d674d;
+      overflow: hidden;
+    }
+    .hero-photo img {
+      height: clamp(8.25rem, 36vw, 15rem);
+      object-fit: cover;
+      object-position: center 54%;
+    }
+    .hero-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 1px #39241836;
+    }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: var(--green);
+      color: var(--white);
+    }
+    .nav .wrap {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .nav a {
+      display: grid;
+      place-items: center;
+      min-height: 3rem;
+      padding: .5rem .12rem;
+      text-align: center;
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 720;
+    }
+    .nav a + a { border-left: 1px solid #f5ead730; }
+    .nav a:hover { background: #fff7e417; text-decoration: underline; text-underline-offset: .24em; }
+    .nav a:focus-visible { outline-offset: -5px; }
+
+    .section { padding-block: 1.45rem 1.7rem; }
+    h2 {
+      margin-bottom: .9rem;
+      font: 400 clamp(2.18rem, 5vw, 4.2rem)/.97 var(--serif);
+      letter-spacing: -.068em;
+      color: var(--wine);
+    }
+    .category { min-width: 0; border-top: 1px solid var(--line); padding-top: .64rem; }
+    .category + .category { margin-top: 1.4rem; }
+    h3 {
+      color: var(--green);
+      font: 400 clamp(1.32rem, 3vw, 1.62rem)/1.1 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .items { margin-top: .39rem; padding: 0; list-style: none; }
+    .items li {
+      padding-block: .42rem;
+      border-bottom: 1px solid #d4c3a97a;
+      font-size: .94rem;
+      line-height: 1.37;
+    }
+    .details {
+      display: grid;
+      grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+      gap: .55rem;
+      margin-block: 1.5rem 1.3rem;
+      overflow: hidden;
+    }
+    .details img {
+      height: clamp(7.4rem, 27vw, 17.7rem);
+      border: 1px solid #d4c3a9;
+      background: #9e805c;
+      object-fit: cover;
+    }
+    .details img:last-child { object-position: center 56%; }
+
+    .terms {
+      background: var(--canvas);
+      border-block: 1px solid var(--line);
+      padding-block: .1rem .45rem;
+    }
+    .terms .section + .section { border-top: 1px solid var(--line); }
+    .terms h2 { font-size: clamp(1.9rem, 4vw, 2.65rem); }
+    .service { display: grid; gap: .85rem; }
+    .service article { padding-inline-start: .8rem; border-inline-start: 2px solid var(--brick); }
+    .service h3 { font-size: clamp(1.23rem, 2vw, 1.52rem); }
+    .service p { margin-top: .22rem; font-size: .91rem; }
+    .composition p { max-width: 50rem; font-size: .94rem; }
+    footer {
+      background: var(--green);
+      color: var(--white);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      padding-block: 1.45rem 1.65rem;
+      gap: 1rem;
+    }
+    footer h2 { color: var(--white); font-size: clamp(1.65rem, 3vw, 2.15rem); margin-bottom: .48rem; }
+    footer .price strong { color: #ffe2b6; }
+    .whatsapp {
+      display: inline-grid;
+      justify-items: start;
+      gap: .02rem;
+      min-height: 3rem;
+      padding: .4rem .8rem;
+      border: 1px solid #fffaf09c;
+      text-decoration: none;
+      font-size: .92rem;
+      font-weight: 650;
+    }
+    .whatsapp .number { font-size: .8rem; font-weight: 500; }
+    .whatsapp:hover { background: var(--white); color: var(--green); }
+
+    @media (min-width: 42rem) {
+      .wrap { width: min(100% - 3.4rem, var(--measure)); }
+      .hero-inner {
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr);
+        align-items: stretch;
+        gap: 0;
+        padding-top: 0;
+      }
+      .hero-copy { align-self: center; padding: 1.4rem 1.15rem 1.4rem .18rem; }
+      .identity { width: clamp(6.8rem, 12vw, 8.5rem); margin-bottom: .8rem; }
+      .recipient { margin-bottom: .56rem; }
+      h1 { font-size: clamp(3.25rem, 6.2vw, 5rem); }
+      .lead { margin-top: .8rem; max-width: 22rem; }
+      .hero .price { margin-top: 1rem; }
+      .hero-photo {
+        width: calc(100% + 1.7rem);
+        min-height: 20rem;
+        margin: 0 -1.7rem 0 0;
+      }
+      .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .section { padding-block: 1.8rem 2.2rem; }
+      .menu-lineup { columns: 2; column-gap: clamp(1rem, 3.5vw, 2.5rem); }
+      .category, .details { break-inside: avoid; }
+      .category + .category { margin-top: 0; }
+      .category:not(:last-child) { margin-bottom: 1.5rem; }
+      .details { gap: .75rem; margin: 0 0 1.5rem; }
+      .details img { height: clamp(8.25rem, 16vw, 13.5rem); }
+      .service { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-inner { padding-block: 1.7rem 1.85rem; }
+    }
+    @media (min-width: 62rem) {
+      .menu-lineup { columns: 3; }
+    }
+    @media (min-width: 74rem) {
+      .hero-inner { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); }
+      .hero-copy { padding: 2rem 2.1rem 2rem .25rem; }
+      .hero-photo { width: 100%; min-height: 25rem; margin: 0; }
+      .lead { font-size: 1rem; }
+      .section { padding-block: 2.35rem 2.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#cardapio">Ir para o cardápio</a>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <img class="identity" src="assets/logo.webp" width="440" height="185" alt="Bistrô Pasta Nono, Cucina Italiana">
+        <p class="recipient">Proposta exclusiva para o BNI</p>
+        <h1>Coffee break semanal</h1>
+        <p class="lead">Uma seleção de preparações artesanais do Pasta Nono.</p>
+        <p class="price"><strong>R$ 30,00</strong> <span class="unit">por pessoa</span></p>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/mesa-tricolor.webp" width="1013" height="1350" alt="Mesa de coffee break do Pasta Nono com toalhas verde, branca e vermelha" fetchpriority="high">
+      </figure>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Seções da proposta">
+    <div class="wrap">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#atendimento">Atendimento</a>
+      <a href="#composicao">Composição</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="cardapio" class="wrap section" aria-labelledby="titulo-cardapio" tabindex="-1">
+      <h2 id="titulo-cardapio">Cardápio</h2>
+      <div class="menu-lineup">
+        <section class="category" id="sanduiches" aria-labelledby="sanduiches-titulo">
+          <h3 id="sanduiches-titulo">Sanduíches e lanches</h3>
+          <ul class="items" role="list">
+            <li>Sanduíche de ossobuco com gorgonzola</li>
+            <li>Sanduíche integral de frango com cenoura</li>
+            <li>Misto de presunto e queijo</li>
+            <li>Misto quente de queijo</li>
+            <li>Mini hambúrguer com cogumelos</li>
+            <li>Torta fria</li>
+          </ul>
+        </section>
+        <section class="category" id="salgados" aria-labelledby="salgados-titulo">
+          <h3 id="salgados-titulo">Salgados artesanais</h3>
+          <ul class="items" role="list">
+            <li>Mini pastel caseiro de carne</li>
+            <li>Mini risoles de frango</li>
+            <li>Enroladinho frito</li>
+            <li>Croquete frito</li>
+            <li>Bolinha de queijo</li>
+            <li>Arancini</li>
+          </ul>
+        </section>
+        <section class="category" id="panificacao" aria-labelledby="panificacao-titulo">
+          <h3 id="panificacao-titulo">Panificação e especialidades italianas</h3>
+          <ul class="items" role="list">
+            <li>Focaccia</li>
+            <li>Pizza de fermentação natural</li>
+          </ul>
+        </section>
+        <div class="details">
+          <img src="assets/sanduiches.webp" width="1013" height="1350" alt="Detalhe dos sanduíches do Pasta Nono" loading="lazy" decoding="async">
+          <img src="assets/doces.webp" width="1013" height="1350" alt="Detalhe da mesa de doces do Pasta Nono" loading="lazy" decoding="async">
+        </div>
+        <section class="category" id="mesa-de-frios" aria-labelledby="mesa-de-frios-titulo">
+          <h3 id="mesa-de-frios-titulo">Mesa de frios e acompanhamentos</h3>
+          <ul class="items" role="list">
+            <li>Queijo parmesão em peça com lascas para degustação</li>
+            <li>Salame italiano</li>
+            <li>Pães e torradinhas</li>
+            <li>Patê</li>
+            <li>Manteiga</li>
+          </ul>
+        </section>
+        <section class="category" id="doces" aria-labelledby="doces-titulo">
+          <h3 id="doces-titulo">Doces e sobremesas</h3>
+          <ul class="items" role="list">
+            <li>Croissant de chocolate</li>
+            <li>Pudim</li>
+            <li>Bolo de chocolate</li>
+            <li>Bolo de cenoura</li>
+            <li>Mini churros</li>
+            <li>Romeu e Julieta</li>
+            <li>Salada de frutas</li>
+          </ul>
+        </section>
+        <section class="category" id="bebidas" aria-labelledby="bebidas-titulo">
+          <h3 id="bebidas-titulo">Bebidas</h3>
+          <ul class="items" role="list">
+            <li>Café</li>
+            <li>Leite</li>
+            <li>Chá</li>
+            <li>Iogurte</li>
+            <li>Suco de laranja</li>
+            <li>Suco de uva</li>
+            <li>Água saborizada</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <div class="terms">
+      <div class="wrap">
+        <section id="atendimento" class="section" aria-labelledby="titulo-atendimento" tabindex="-1">
+          <h2 id="titulo-atendimento">Atendimento</h2>
+          <div class="service">
+            <article>
+              <h3>Dois profissionais</h3>
+              <p>Levamos dois profissionais para servir o café e atender os participantes.</p>
+            </article>
+            <article>
+              <h3>Serviço quente nos dois cafés</h3>
+              <p>As preparações destinadas ao consumo quente são servidas quentes no primeiro e no segundo café.</p>
+            </article>
+          </div>
+        </section>
+        <section id="composicao" class="section composition" aria-labelledby="titulo-composicao" tabindex="-1">
+          <h2 id="titulo-composicao">Composição semanal do cardápio</h2>
+          <p>As opções acima fazem parte da seleção disponível para o coffee break semanal. O cardápio de cada edição é definido com antecedência, em alinhamento com o tesoureiro do BNI, considerando a variedade, o equilíbrio e as necessidades dos participantes.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <h2>Pasta Nono Eventos</h2>
+        <p class="price"><strong>R$ 30,00</strong> <span class="unit">por pessoa</span></p>
+      </div>
+      <a class="whatsapp" href="https://wa.me/5551920067188?text=Ol%C3%A1%21%20Vi%20a%20proposta%20de%20coffee%20break%20semanal%20do%20Pasta%20Nono%20para%20o%20BNI%20e%20gostaria%20de%20conversar%20sobre%20os%20detalhes.">
+        <span>Conversar no WhatsApp</span>
+        <span class="number">(51) 92006-7188</span>
+      </a>
+    </div>
+  </footer>
+</body>
+</html>
