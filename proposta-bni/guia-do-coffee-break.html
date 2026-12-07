@@ -40,16 +40,37 @@
     .brand { width: 7rem; height: auto; max-height: 3.15rem; object-fit: contain; object-position: left center; }
     .contact-top { display: inline-flex; gap: .35rem; min-height: 2.75rem; align-items: center; color: var(--pine); font-size: .83rem; font-weight: 690; text-underline-offset: .25em; text-decoration-color: var(--bronze); }
     .hero { border-bottom: 1px solid var(--line); background: var(--paper); }
-    .hero-inner { display: grid; gap: 1.2rem; align-items: center; padding-block: clamp(1.55rem, 4vw, 3.2rem); }
+    .hero-inner { display: grid; gap: .85rem; align-items: center; padding-block: clamp(1rem, 3.6vw, 2.7rem); }
     .recipient { color: var(--berry); font-size: .71rem; font-weight: 740; line-height: 1.3; letter-spacing: .09em; text-transform: uppercase; }
     h1 { max-width: 13ch; margin-block-start: .56rem; color: var(--pine); font: 400 clamp(2.65rem, 9vw, 5.45rem)/.92 var(--serif); letter-spacing: -.075em; text-wrap: balance; }
-    .hero-copy > p:not(.recipient, .price) { max-width: 32ch; margin-block-start: .86rem; color: var(--muted); font-size: .95rem; }
     .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .45rem; max-width: max-content; }
     .hero .price { margin-block-start: .88rem; color: var(--pine); }
     .hero .price strong { font-size: clamp(1.85rem, 4.35vw, 2.3rem); }
     .price strong { white-space: nowrap; font: 400 1.63rem/1.12 var(--serif); letter-spacing: -.03em; }
     .price span { font-size: .79rem; font-weight: 660; }
-    .hero-photo { display: none; }
+    .hero-photo {
+      align-self: center;
+      min-width: 0;
+      padding: .28rem;
+      border: 1px solid var(--line);
+      border-radius: .25rem;
+      background: var(--white);
+    }
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1.74;
+      object-fit: cover;
+      object-position: center 55%;
+    }
+    @media (min-width: 42rem) {
+      .hero-photo img { aspect-ratio: 1.65; }
+    }
+    @media (min-width: 54rem) {
+      .hero-photo img { aspect-ratio: 1.76; }
+    }
+
     .layout { scroll-margin-top: 4rem; }
     .category-index { position: sticky; z-index: 2; top: 0; background: var(--white); border-bottom: 1px solid var(--line); }
     .index-label { display: none; }
@@ -70,8 +91,17 @@
     .items { display: grid; gap: .38rem; align-content: start; margin: 0; padding: 0; list-style: none; }
     .items li { display: flex; align-items: baseline; gap: .63rem; min-width: 0; font-size: .95rem; }
     .items li::before { content: ""; flex: 0 0 .34rem; height: .34rem; margin-top: .45em; transform: translateY(-.11em); border-radius: 100%; background: var(--bronze); }
-    .menu-photo { overflow: hidden; border-radius: .26rem; background: var(--sage); }
-    .menu-photo img { width: 100%; height: auto; aspect-ratio: 19/9; object-fit: cover; }
+    .menu-photo {
+      width: 100%;
+      max-width: 25rem;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: .26rem;
+      background: var(--white);
+    }
+    .menu-photo img { width: 100%; height: auto; aspect-ratio: 1.48; object-fit: cover; }
+    .menu-photo figcaption { padding: .42rem .65rem; color: var(--muted); font-size: .8rem; }
+    .menu-photo-drinks img { aspect-ratio: 1.28; object-position: center 45%; }
     .service, .composition { padding: 1.05rem 1rem; border: 1px solid #cdd7c9; border-radius: .32rem; background: var(--sage); }
     .service .heading, .composition .heading { margin-block-end: .88rem; font-size: clamp(1.7rem, 5vw, 2.35rem); }
     .service-grid { display: grid; gap: .75rem 1.2rem; }
@@ -95,10 +125,8 @@
       .masthead .wrap { min-height: 4.75rem; }
       .brand { width: 8rem; }
       .hero-inner { grid-template-columns: 1fr .82fr; gap: 2rem; }
-      .hero-photo { position: relative; display: block; align-self: stretch; overflow: hidden; border-radius: .38rem; min-height: 15rem; background: var(--sage); }
-      .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; }
       .category-photo .category-content { grid-template-columns: minmax(0, 1.1fr) minmax(11rem, .76fr); }
-      .menu-photo img { aspect-ratio: 1.62; height: 100%; }
+      .menu-photo { justify-self: end; align-self: start; }
       .service, .composition { padding: 1.3rem; }
       .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -134,11 +162,10 @@
       <div class="hero-copy">
         <p class="recipient">Proposta exclusiva para o BNI</p>
         <h1 id="titulo-proposta">Coffee break semanal</h1>
-        <p>Uma seleção de preparações artesanais do Pasta Nono.</p>
         <p class="price"><strong>R$ 30,00</strong> <span>por pessoa</span></p>
       </div>
       <figure class="hero-photo">
-        <img src="assets/mesa-encontro.webp" width="759" height="1350" alt="Mesa servida com alimentos e bebidas" fetchpriority="high" decoding="async">
+        <img src="assets/foto-de-abertura.webp" width="1200" height="800" alt="Pessoa da equipe colocando um bolo de chocolate na mesa do coffee break" fetchpriority="high">
       </figure>
     </div>
   </section>
@@ -160,7 +187,7 @@
       <section id="cardapio" aria-labelledby="titulo-cardapio" tabindex="-1">
         <h2 class="heading" id="titulo-cardapio">Cardápio</h2>
         <div class="menu-cards">
-          <section class="category category-photo" id="sanduiches" aria-labelledby="titulo-sanduiches" tabindex="-1">
+          <section class="category" id="sanduiches" aria-labelledby="titulo-sanduiches" tabindex="-1">
             <h3 id="titulo-sanduiches">Sanduíches e lanches</h3>
             <div class="category-content">
               <ul class="items" role="list">
@@ -171,9 +198,6 @@
               <li>Mini hambúrguer com cogumelos</li>
               <li>Torta fria</li>
               </ul>
-            <figure class="menu-photo">
-              <img src="assets/sanduiches.webp" width="1013" height="1350" alt="Mini sanduíches em pães dourados" loading="lazy" decoding="async">
-            </figure>
             </div>
           </section>
           <section class="category" id="salgados" aria-labelledby="titulo-salgados" tabindex="-1">
@@ -222,12 +246,13 @@
               <li>Romeu e Julieta</li>
               <li>Salada de frutas</li>
               </ul>
-            <figure class="menu-photo">
-              <img src="assets/doces.webp" width="1013" height="1350" alt="Mesa com preparações doces" loading="lazy" decoding="async">
-            </figure>
+              <figure class="menu-photo">
+                <img src="assets/bolo-em-porcoes.webp" width="840" height="594" alt="Fatias de bolo de chocolate servidas em tigelinhas" loading="lazy" decoding="async">
+                <figcaption>Bolo de chocolate em porções.</figcaption>
+              </figure>
             </div>
           </section>
-          <section class="category" id="bebidas" aria-labelledby="titulo-bebidas" tabindex="-1">
+          <section class="category category-photo" id="bebidas" aria-labelledby="titulo-bebidas" tabindex="-1">
             <h3 id="titulo-bebidas">Bebidas</h3>
             <div class="category-content">
               <ul class="items" role="list">
@@ -239,6 +264,10 @@
               <li>Suco de uva</li>
               <li>Água saborizada</li>
               </ul>
+              <figure class="menu-photo menu-photo-drinks">
+                <img src="assets/jarras-na-mesa.webp" width="460" height="434" alt="Jarras de bebidas dispostas entre as travessas do coffee break" loading="lazy" decoding="async">
+                <figcaption>Jarras de bebidas na mesa do coffee break.</figcaption>
+              </figure>
             </div>
           </section>
         </div>

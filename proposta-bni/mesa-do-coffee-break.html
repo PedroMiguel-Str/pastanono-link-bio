@@ -92,23 +92,25 @@
     }
     .unit { font-weight: 700; font-size: .86rem; }
     .hero-photo {
-      position: relative;
-      width: calc(100% + 2rem);
-      margin-inline: -1rem;
-      background: #7d674d;
-      overflow: hidden;
+      align-self: center;
+      min-width: 0;
+      padding: .275rem;
+      border: 1px solid #ab9470;
+      background: #f5ecdb;
     }
     .hero-photo img {
-      height: clamp(8.25rem, 36vw, 15rem);
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1.74;
       object-fit: cover;
-      object-position: center 54%;
+      object-position: center 55%;
     }
-    .hero-photo::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      box-shadow: inset 0 0 0 1px #39241836;
+    @media (min-width: 42rem) {
+      .hero-photo img { aspect-ratio: 1.65; }
+    }
+    @media (min-width: 54rem) {
+      .hero-photo img { aspect-ratio: 1.76; }
     }
     .nav {
       position: sticky;
@@ -156,20 +158,24 @@
       font-size: .94rem;
       line-height: 1.37;
     }
-    .details {
-      display: grid;
-      grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
-      gap: .55rem;
-      margin-block: 1.5rem 1.3rem;
-      overflow: hidden;
-    }
-    .details img {
-      height: clamp(7.4rem, 27vw, 17.7rem);
+    .service-layout { display: grid; gap: 1.2rem; }
+    .service-evidence {
+      padding: .3rem;
       border: 1px solid #d4c3a9;
-      background: #9e805c;
-      object-fit: cover;
+      background: var(--white);
     }
-    .details img:last-child { object-position: center 56%; }
+    .service-evidence img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1.13;
+      object-fit: cover;
+      object-position: center 50%;
+    }
+    .service-evidence figcaption {
+      padding: .45rem .45rem .3rem;
+      color: var(--green);
+      font: italic 400 1rem/1.3 var(--serif);
+    }
 
     .terms {
       background: var(--canvas);
@@ -215,9 +221,9 @@
       .wrap { width: min(100% - 3.4rem, var(--measure)); }
       .hero-inner {
         grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr);
-        align-items: stretch;
-        gap: 0;
-        padding-top: 0;
+        align-items: center;
+        gap: 1rem;
+        padding-block: 1.25rem;
       }
       .hero-copy { align-self: center; padding: 1.4rem 1.15rem 1.4rem .18rem; }
       .identity { width: clamp(6.8rem, 12vw, 8.5rem); margin-bottom: .8rem; }
@@ -225,20 +231,14 @@
       h1 { font-size: clamp(3.25rem, 6.2vw, 5rem); }
       .lead { margin-top: .8rem; max-width: 22rem; }
       .hero .price { margin-top: 1rem; }
-      .hero-photo {
-        width: calc(100% + 1.7rem);
-        min-height: 20rem;
-        margin: 0 -1.7rem 0 0;
-      }
-      .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
       .section { padding-block: 1.8rem 2.2rem; }
       .menu-lineup { columns: 2; column-gap: clamp(1rem, 3.5vw, 2.5rem); }
-      .category, .details { break-inside: avoid; }
+      .category { break-inside: avoid; }
       .category + .category { margin-top: 0; }
       .category:not(:last-child) { margin-bottom: 1.5rem; }
-      .details { gap: .75rem; margin: 0 0 1.5rem; }
-      .details img { height: clamp(8.25rem, 16vw, 13.5rem); }
-      .service { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .service-layout { grid-template-columns: minmax(0, 1fr) minmax(0, .86fr); align-items: center; gap: clamp(1.5rem, 4vw, 3rem); }
+      .service-evidence { width: min(100%, 26rem); justify-self: end; }
+      .service { gap: 1.35rem; }
       .footer-inner { padding-block: 1.7rem 1.85rem; }
     }
     @media (min-width: 62rem) {
@@ -247,7 +247,7 @@
     @media (min-width: 74rem) {
       .hero-inner { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); }
       .hero-copy { padding: 2rem 2.1rem 2rem .25rem; }
-      .hero-photo { width: 100%; min-height: 25rem; margin: 0; }
+      .hero-photo { width: 100%; }
       .lead { font-size: 1rem; }
       .section { padding-block: 2.35rem 2.55rem; }
     }
@@ -265,7 +265,7 @@
         <p class="price"><strong>R$ 30,00</strong> <span class="unit">por pessoa</span></p>
       </div>
       <figure class="hero-photo">
-        <img src="assets/mesa-tricolor.webp" width="1013" height="1350" alt="Mesa de coffee break do Pasta Nono com toalhas verde, branca e vermelha" fetchpriority="high">
+        <img src="assets/foto-de-abertura.webp" width="1200" height="800" alt="Pessoa da equipe colocando um bolo de chocolate na mesa do coffee break" fetchpriority="high">
       </figure>
     </div>
   </header>
@@ -311,10 +311,6 @@
             <li>Pizza de fermentação natural</li>
           </ul>
         </section>
-        <div class="details">
-          <img src="assets/sanduiches.webp" width="1013" height="1350" alt="Detalhe dos sanduíches do Pasta Nono" loading="lazy" decoding="async">
-          <img src="assets/doces.webp" width="1013" height="1350" alt="Detalhe da mesa de doces do Pasta Nono" loading="lazy" decoding="async">
-        </div>
         <section class="category" id="mesa-de-frios" aria-labelledby="mesa-de-frios-titulo">
           <h3 id="mesa-de-frios-titulo">Mesa de frios e acompanhamentos</h3>
           <ul class="items" role="list">
@@ -356,15 +352,21 @@
       <div class="wrap">
         <section id="atendimento" class="section" aria-labelledby="titulo-atendimento" tabindex="-1">
           <h2 id="titulo-atendimento">Atendimento</h2>
-          <div class="service">
-            <article>
-              <h3>Dois profissionais</h3>
-              <p>Levamos dois profissionais para servir o café e atender os participantes.</p>
-            </article>
-            <article>
-              <h3>Serviço quente nos dois cafés</h3>
-              <p>As preparações destinadas ao consumo quente são servidas quentes no primeiro e no segundo café.</p>
-            </article>
+          <div class="service-layout">
+            <div class="service">
+              <article>
+                <h3>Dois profissionais</h3>
+                <p>Levamos dois profissionais para servir o café e atender os participantes.</p>
+              </article>
+              <article>
+                <h3>Serviço quente nos dois cafés</h3>
+                <p>As preparações destinadas ao consumo quente são servidas quentes no primeiro e no segundo café.</p>
+              </article>
+            </div>
+            <figure class="service-evidence">
+              <img src="assets/mesa-servida.webp" width="840" height="835" alt="Mesa servida com salgados, doces, frutas e bebidas" loading="lazy" decoding="async">
+              <figcaption>A montagem da mesa reúne salgados, doces, frutas e bebidas.</figcaption>
+            </figure>
           </div>
         </section>
         <section id="composicao" class="section composition" aria-labelledby="titulo-composicao" tabindex="-1">
